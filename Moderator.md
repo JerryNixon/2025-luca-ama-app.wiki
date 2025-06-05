@@ -1,5 +1,8 @@
 # Moderator
-
+### definitions:
+1. question list: list for the [user]s
+1. question queue: list for the [moderator] that is curated and only visible to the [moderator]
+group: a collection of multiple similar questions
 ### stories
  - As a [moderator] I want to [create an event] so that [I can moderate questions]
    - Field: name, open date, close date.
