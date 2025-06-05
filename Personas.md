@@ -1,6 +1,6 @@
 # System
 
-### Stories
+**Stories**
 
  - As the [system] I want [all users to authenticate] so I can [secure the app]
     1. ❌ This has to be done
