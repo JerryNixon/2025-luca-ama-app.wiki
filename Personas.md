@@ -22,9 +22,7 @@
 
 # User
 
-### stories
-
-   #### Acceptance criteria
+### Stories & Acceptance Criterias
 
  - As a [user] I want to [join an event] so that [I can participate in the AMA]
    - I can accept the invite shared by the [moderator]
