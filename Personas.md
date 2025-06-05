@@ -1,12 +1,12 @@
 # System
 
-**Stories**
+### Stories
 
  - As the [system] I want [all users to authenticate] so I can [secure the app]
     1. ❌ This has to be done
     1. ❌ That has to be done
 
-**Workflows**
+### Workflows
 
  - [Login workflow](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow-%E2%80%90-Login)
 
