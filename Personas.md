@@ -65,48 +65,48 @@
    - Validation: name is required, max of 100 characters
    - Validation: open date is optional
    - Validation: close date must be after open date
- - As a [moderator] I want to grant access to the event
+ - As a [moderator] I want to grant access to the event so that [the right participants can join the AMA]
    - I can add users to the event from the Microsoft tenant
    - I can add groups to the event from Microsoft tenant
    - I am automatically added to the event
    - User is not notified that they are being added
- - As a [moderator] I want to edit an event
+ - As a [moderator] I want to [edit an event] so that [I can update event details if plans change]
    - I can edit: name, open date, close date.
    - Validation: name is required, max of 100 characters
    - Validation: open date is optional
    - Validation: close date must be after open date
- - As a [moderator] I want to delete the event
+ - As a [moderator] I want to [delete the event] so that [I can remove events that are no longer needed]
    - removed from the database
    - I am prompted "are you sure?"
- - As a [moderator] I want to filter questions
+ - As a [moderator] I want to [filter questions] so that [I can quickly find relevant or high-priority questions]
    - I want to be able to filter by keywords
    - I want to be able to filter by author
    - I want to be able to sort by votes
    - I want to be able to filter by answered
- - As a [moderator] I want to remove a question from the queue
+ - As a [moderator] I want to [remove a question from the queue] so that [I can manage the quality of questions]
    - If a question has been answered it cannot be removed from the queue
- - As a [moderator] I want to mark a question as answered in the queue
+ - As a [moderator] I want to [mark a question as answered] in the queue so that [I can manage the flow of questions during the event]
    - Question marked answered can be unmarked
    - If question is answered I want it to get unpinned
- - As a [moderator] I want to add a question to the queue
- - As a [moderator] I want to pin a question to the top of the queue
+ - As a [moderator] I want to [add a question to the queue] so that [attendees know which questions has been answered]
+ - As a [moderator] I want to [pin a question to the top of the queue] so that [I can ensure important or missed questions are addressed]
    - If question is answered I want it to get unpinned 
- - As a [moderator] I want to reorder the question queue
+ - As a [moderator] I want to [reorder the question queue] so that [I can control decide the order of questions]
    - I want to drag and drop the question in the desired order
- - As a [moderator] I want to find similar questions in the question list
+ - As a [moderator] I want to [find similar questions in the question list] so that [I can reduce redundancy and group related topics]
    - I want this to be a semantic search 
    - I want the similar questions to be visually grouped
- - As a [moderator] I want to group similar questions in the question list
+ - As a [moderator] I want to [group similar questions in the question list] so that [I can manage and respond to related questions more efficiently]
    - I want to create a group of similar questions in the question list
    - I want to be able to mark a whole group as answered 
    - I want to move a whole group into the queue
    - I want to move a whole group out of the queue
    - I want summary of all the questions in the question group to be automatically created
- - As a [moderator] I want to add a presenters note to a question
+ - As a [moderator] I want to [add a presenters note to a question] so that [I have context or guidance when answering]
    - I want it obvious in the UI
    - I want it to only be visible to the [moderator] and the [presenter]
    - I want an AI summary of the question
- - As a [moderator] I want to share a link to the event
+ - As a [moderator] I want to [share a link to the event] so that [others can easily join]
    - I want the link to be only accessible by Microsoft tenant
    - Clicking on the link implicitly grants access to the event
 
