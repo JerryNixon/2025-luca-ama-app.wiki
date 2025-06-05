@@ -1,0 +1,92 @@
+# Moderator
+
+### stories
+ - As a [moderator] I want to [create an event] so that [I can moderate questions]
+   - Field: name, open date, close date.
+   - Validation: name is required, max of 100 characters
+   - Validation: open date is optional
+   - Validation: close date must be after open date
+ - As a [moderator] I want to grant access to the event
+   - I can add users to the event from the Microsoft tenant
+   - I can add groups to the event from Microsoft tenant
+   - I am automatically added to the event
+   - User is not notified that they are being added
+ - As a [moderator] I want to edit an event
+   - I can edit: name, open date, close date.
+   - Validation: name is required, max of 100 characters
+   - Validation: open date is optional
+   - Validation: close date must be after open date
+ - As a [moderator] I want to delete the event
+   - removed from the database
+   - I am prompted "are you sure?"
+ - As a [moderator] I want to filter questions
+   - I want to be able to filter by keywords
+   - I want to be able to filter by author
+   - I want to be able to sort by votes
+   - I want to be able to filter by answered
+ - As a [moderator] I want to remove a question from the queue
+   - If a question has been answered it cannot be removed from the queue
+ - As a [moderator] I want to mark a question as answered in the queue
+   - Question marked answered can be unmarked
+   - If question is answered I want it to get unpinned
+ - As a [moderator] I want to add a question to the queue
+ - As a [moderator] I want to pin a question to the top of the queue
+   - If question is answered I want it to get unpinned 
+ - As a [moderator] I want to reorder the question queue
+   - I want to drag and drop the question in the desired order
+ - As a [moderator] I want to find similar questions in the question list
+   - I want this to be a semantic search 
+   - I want the similar questions to be visually grouped
+ - As a [moderator] I want to group similar questions in the question list
+   - I want to create a group of similar questions in the question list
+   - I want to be able to mark a whole group as answered 
+   - I want to move a whole group into the queue
+   - I want to move a whole group out of the queue
+   - I want summary of all the questions in the question group to be automatically created
+ - As a [moderator] I want to add a presenters note to a question
+   - I want it obvious in the UI
+   - I want it to only be visible to the [moderator] and the [presenter]
+   - I want an AI summary of the question
+ - As a [moderator] I want to share a link to the event
+   - I want the link to be only accessible by Microsoft tenant
+   - Clicking on the link implicitly grants access to the event
+
+
+
+### Workflows
+```mermaid
+---
+config:
+  layout: dagre
+---
+flowchart TD
+    A(["Find AMA Website"]) --> B(["Login Page"])
+    B --> C{"Login Success?"}
+    C -- No --> D{"Retries &lt; 5?"}
+    D -- Yes --> B2(["Retry Login"])
+    B2 --> C
+    D -- No --> E(["Exit Page"])
+    C -- Yes --> F(["Main Page"])
+    F --> G{"What do you want to do?"}
+    G -- Add a Question --> H{"Anonymous or Authenticated?"}
+    H -- Anonymous --> I(["Enter Question"])
+    I --> J(["Save to SQL DB as Anonymous"])
+    J --> F
+    H -- Authenticated --> K(["Enter Question"])
+    K --> L(["Save to SQL DB as User"])
+    L --> F
+    G -- See Questions --> M(["Scroll & View Questions"])
+    M --> N{"Upvote a Question?"}
+    N -- Yes --> O(["Change Question Order"])
+    N -- No --> P(["Keep Same Order"])
+    O --> Q(["Continue Browsing"])
+    P --> Q
+    Q --> R{"Add a Question?"}
+    R -- Yes --> H
+    R -- No --> M
+    style E fill:#fcc,stroke:#333,stroke-width:2px
+    style J fill:#ffd,stroke:#555,stroke-width:2px
+    style L fill:#ffd,stroke:#555,stroke-width:2px
+    
+
+```
