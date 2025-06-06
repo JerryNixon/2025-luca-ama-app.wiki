@@ -39,6 +39,6 @@
  - [Event Dashboard](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#event-dashboard)
  - [Question Queue](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#question-queue)
  - [Group/Filer Questions](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#question-filtering-and-group)
- - [](
+ - [Real time update](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#real-time-updates)
 
 
