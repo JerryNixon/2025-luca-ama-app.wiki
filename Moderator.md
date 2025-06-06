@@ -28,18 +28,59 @@ flowchart LR
 ```
 
  - As a [moderator] I want to [grant access to the event] so that [the right participants can join the AMA]
-   - I can add users to the event from the Microsoft tenant
-   - I can add groups to the event from Microsoft tenant
+   - I can generate a link that people can use to join the AMA
    - I am automatically added to the event
-   - User is not notified that they are being added
+```mermaid
+
+ flowchart LR
+    A([Open Event Access Settings])
+    B[Generate Join Link]
+    C[Moderator Auto-Added to Event]
+    D([Done])
+
+    A --> B
+    A --> C
+    B --> D
+    C --> D 
+```
  - As a [moderator] I want to [edit an event] so that [I can update event details if plans change]
    - I can edit: name, open date, close date.
    - Validation: name is required, max of 100 characters
    - Validation: open date is optional
    - Validation: close date must be after open date
+```mermaid
+ flowchart LR
+    A([Click 'Edit Event'])
+    B[Edit Name, Open/Close Date]
+    C{Valid?}
+    D[(Save Changes)]
+    E([End])
+    
+    A --> B
+    B --> C
+    C -- Yes --> D
+    D --> E
+    C -- No --> B 
+```
  - As a [moderator] I want to [delete the event] so that [I can remove events that are no longer needed]
    - removed from the database
    - I am prompted "are you sure?"
+```mermaid
+ flowchart LR
+    A([Click 'Delete Event'])
+    B{"Are you sure?"}
+    C[Confirm Deletion]
+    D[Remove Event from Database]
+    E([End])
+    F[Cancel]
+
+    A --> B
+    B -- Yes --> C
+    C --> D
+    D --> E
+    B -- No --> F
+    F --> E 
+```
  - As a [moderator] I want to [filter questions] so that [I can quickly find relevant or high-priority questions]
    - I want to be able to filter by keywords
    - I want to be able to filter by author
