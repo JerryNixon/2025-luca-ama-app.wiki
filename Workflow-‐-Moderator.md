@@ -94,3 +94,28 @@ flowchart TD
     style A fill:#eef,stroke:#333,stroke-width:2px
     style J fill:#cfc,stroke:#333,stroke-width:2px 
 ```
+or 
+```mermaid
+ flowchart TD
+    A(["Question List"]) --> B{"Action?"}
+    
+    %% Filtering
+    B -- "Filter" --> C(["By Keyword / Author / Votes / Answered"])
+    
+    %% Semantic Search
+    B -- "Semantic Search" --> D(["Find Similar Questions"])
+    D --> E(["Group Visually"])
+    E --> F
+
+    %% Grouping
+    B -- "Group" --> F(["Create Group"])
+    F --> G(["Move In/Out of Queue"])
+    F --> H(["Mark Group as Answered"])
+    F --> I(["Generate Summary"])
+    H --> J(["Group Removed from Queue"])
+    J --> B
+
+    %% Styling
+    style A fill:#eef,stroke:#333,stroke-width:2px
+    style J fill:#cfc,stroke:#333,stroke-width:2px 
+```
