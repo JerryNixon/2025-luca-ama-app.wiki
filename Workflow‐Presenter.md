@@ -64,3 +64,47 @@ flowchart TD
     style F fill:#cfc,stroke:#333,stroke-width:2px 
     style I fill:#cfc,stroke:#333,stroke-width:2px 
 ```
+### Question filtering and group
+```mermaid
+ flowchart TD
+    A(["Question List"]) --> B{"Action?"}
+    
+    %% Filtering
+    B -- "Filter" --> C(["By Keyword / Author / Votes / Answered"])
+    
+    %% Semantic Search
+    B -- "Semantic Search" --> D(["Find Similar Questions"])
+    D --> E(["Group Visually"])
+    E --> F
+
+    %% Grouping
+    B -- "Group" --> F(["Create Group"])
+    F --> G(["Move In/Out of Queue"])
+    F --> H(["Mark Group as Answered"])
+    F --> I(["Generate Summary"])
+    H --> J(["Group Removed from Queue"])
+    J --> B
+
+    %% Styling
+    style A fill:#eef,stroke:#333,stroke-width:2px
+    style J fill:#cfc,stroke:#333,stroke-width:2px 
+
+```
+### Real time updates
+```mermaid
+ flowchart TD
+    A[Start] --> B[Open or Stay on Question Queue Page]
+    B --> C[System Monitors for Updates]
+    C --> D{Update Detected?}
+    D -->|Yes| E[New Questions Added]
+    D -->|Yes| F[Questions Removed]
+    D -->|Yes| G[Questions Reordered]
+    E --> H[Queue Updates Automatically]
+    F --> H
+    G --> H
+    H --> I[Presenter Sees Updated Queue]
+    I --> J[Presenter Stays in Sync with Moderator]
+    J --> K[Done]
+    D -->|No| L[Wait for Next Update]
+    L --> C 
+```
