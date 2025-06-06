@@ -1,17 +1,36 @@
 # Flowcharts
-##Login
+## Login
 
 ```mermaid
 flowchart TD
-    A["Find AMA Website"] --> B["Login Page"]
+    A(["Find AMA Website"]) --> B(["Login Page"])
     B --> C{"Login Success?"}
     C -- Yes --> D["Main Page"]
     C -- No --> E{"Retries < 5?"}
-    E -- Yes --> F["Retry Login"]
+    E -- Yes --> F(["Retry Login"])
     F --> C
     E -- No --> G["Exit Page"]
 
     %% Styling for clarity
     style G fill:#fcc,stroke:#333,stroke-width:2px
     style D fill:#cfc,stroke:#333,stroke-width:2px
+```
+## Create an event [moderator]
+```mermaid
+
+flowchart TD
+    A["Login Flow ➜"] --> B{"Create New Event or Use Existing?"}
+    
+    B -- "Create New Event" --> C["Enter Event Details"]
+    C --> D{"Share Event?"}
+    D -- "Send Link" --> E["Generate and Share Link"]
+    D -- "Add People" --> F["Add Users/Groups from Tenant"]
+    E --> G(["Go to Question Page"])
+    F --> G
+
+    B -- "Use Existing Event" --> H["Select Existing Event"]
+    H --> G
+
+    %% Styling
+    style A fill:#eef,stroke:#333,stroke-width:2px
 ```
