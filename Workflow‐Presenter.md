@@ -18,7 +18,7 @@ flowchart TD
 ### Event Dashboard
 ```mermaid
  flowchart TD
-    A[Main Page] --> B[Access Event Dashboard]
+    A([Main Page]) --> B[Access Event Dashboard]
     B --> C[Display Event Name]
     B --> D[Display Open and Close Dates]
     B --> E[Display List of Moderators]
@@ -34,7 +34,7 @@ flowchart TD
 ### Question Queue
 ```mermaid
  flowchart TD
-    A["Event Created ➜"] --> B{"Actions?"}
+    A(["Event Created ➜"]) --> B{"Actions?"}
 
     %% Answering a question
     B -- "Select Question" --> C{"Answered?"}
@@ -93,7 +93,7 @@ flowchart TD
 ### Real time updates
 ```mermaid
  flowchart TD
-    A[Question Queue Page] --> B[System Monitors for Updates]
+    A([Question Queue Page]) --> B[System Monitors for Updates]
     B --> C{Update Detected?}
     C -->|Yes| D[New Questions Added]
     C -->|Yes| E[Questions Removed]
