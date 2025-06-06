@@ -86,27 +86,33 @@ flowchart LR
    - I want to be able to filter by author
    - I want to be able to sort by votes
    - I want to be able to filter by answered
- - As a [moderator] I want to [remove a question from the queue] so that [I can manage the quality of questions]
-   - If a question has been answered it cannot be removed from the queue
-
 ```mermaid
+
 flowchart LR
-    id1([Open 'Question Queue'])
-    id3[Select Question]
-    id4{Remove<br/>from Queue?}
-    id5[(Save)]
-    id6([End])
+    A([Open Question Filter Panel])
+    B{Choose Filter Type}
+    C[Filter by Keyword]
+    D[Filter by Author]
+    E[Sort by Votes]
+    F[Filter by Answered Status]
+    G[View Filtered Results]
+    H([Done])
 
-    id1 --> id3
-    id3 --> id4
-    id4 -- Yes --> id5
-    id4 -- No --> id3
-    id5 --> id6
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    B --> F
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    G --> H 
 ```
-
- - As a [moderator] I want to [mark a question as answered] in the queue so that [I can manage the flow of questions during the event]
+ - As a [moderator] I want to [mark a question as answered] in the question list so that [I can manage the flow of questions during the event]
    - Question marked answered can be unmarked
-   - If question is answered I want it to get unpinned
+   - If question is answered I want it to go to a new list
+
  - As a [moderator] I want to [add a question to the queue] so that [attendees know which questions has been answered]
  - As a [moderator] I want to [pin a question to the top of the queue] so that [I can ensure important or missed questions are addressed]
    - If question is answered I want it to get unpinned 
