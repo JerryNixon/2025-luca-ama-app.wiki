@@ -59,7 +59,7 @@ flowchart TD
     B -- "Enter Keyword" --> H["Find Relevant Question"]
 
     %% Grouping
-    B -- "Group Questions" --> I["Create Group of Similar Questions"]
+    B -- "Group Questions" --> I["Go to Grouping flow"]
 
     %% Speaker note
     B -- "add note" --> J["visible to Moderator and Presenter only"]
@@ -68,6 +68,7 @@ flowchart TD
     style A fill:#eef,stroke:#333,stroke-width:2px
     style D fill:#cfc,stroke:#333,stroke-width:2px
     style F fill:#cfc,stroke:#333,stroke-width:2px 
+    style I fill:#cfc,stroke:#333,stroke-width:2px 
 ```
 ### Question filtering and Grouping [Moderator]
 ```mermaid
