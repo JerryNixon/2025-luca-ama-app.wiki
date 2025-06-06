@@ -18,19 +18,22 @@ flowchart TD
 ## Create an event [moderator]
 ```mermaid
 
-flowchart TD
-    A["Login Flow ➜"] --> B{"Create New Event or Use Existing?"}
-    
-    B -- "Create New Event" --> C["Enter Event Details"]
-    C --> D{"Share Event?"}
-    D -- "Send Link" --> E["Generate and Share Link"]
-    D -- "Add People" --> F["Add Users/Groups from Tenant"]
-    E --> G(["Go to Question Page"])
-    F --> G
 
-    B -- "Use Existing Event" --> H["Select Existing Event"]
-    H --> G
+ flowchart TD
+    A["Login Flow ➜"] --> B{"Create New Event or Use Existing?"}
+    
+    B -- "Create New Event" --> C["Enter Event Details"]
+    C --> D{"Share Event?"}
+    D -- "Send Link" --> E["Generate & Share Link"]
+    D -- "Add People" --> F["Add Users/Groups from Tenant"]
+    E --> G["Go to Question Page"]
+    F --> G
 
-    %% Styling
-    style A fill:#eef,stroke:#333,stroke-width:2px
+    B -- "Use Existing Event" --> H["Select Existing Event"]
+    H --> D
+    H --> G
+
+    %% Styling
+    style A fill:#eef,stroke:#333,stroke-width:2px
+    style G fill:#cfc,stroke:#333,stroke-width:2px 
 ```
