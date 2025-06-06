@@ -31,3 +31,36 @@ flowchart TD
     %% Styling for clarity
     style H fill:#cfc,stroke:#333,stroke-width:2px
 ```
+### Question Queue
+```mermaid
+ flowchart TD
+    A["Event Created ➜"] --> B{"Actions?"}
+
+    %% Answering a question
+    B -- "Select Question" --> C{"Answered?"}
+    C -- Yes --> D["Remove from Queue"]
+    C -- No --> B
+
+    %% Pinning a question
+    B -- "Select Question" --> E{"Pin to Top?"}
+    E -- Yes --> F["Move to Top of Queue"]
+    E -- No --> B
+
+    %% Reordering
+    B -- "Select Question → Reorder" --> G["Drag to Desired Spot"]
+
+    %% Filtering
+    B -- "Enter Keyword" --> H["Find Relevant Question"]
+
+    %% Grouping
+    B -- "Group Questions" --> I["Go to Grouping flow"]
+
+    %% Speaker note
+    B -- "add note" --> J["visible to Moderator and Presenter only"]
+
+    %% Styling
+    style A fill:#eef,stroke:#333,stroke-width:2px
+    style D fill:#cfc,stroke:#333,stroke-width:2px
+    style F fill:#cfc,stroke:#333,stroke-width:2px 
+    style I fill:#cfc,stroke:#333,stroke-width:2px 
+```
