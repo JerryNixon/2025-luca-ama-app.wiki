@@ -33,3 +33,12 @@
    - Notes are attached to specific questions
  - As a [presenter] I want to [see real-time updates to the question queue] so that [I stay in sync with the moderator]
    - The queue updates live as questions are added, removed, or reordered
+### Flowcharts
+ - [Login](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#login)
+
+ - [Event Dashboard](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#event-dashboard)
+ - [Question Queue](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#question-queue)
+ - [Group/Filer Questions](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#question-filtering-and-group)
+ - [](
+
+
