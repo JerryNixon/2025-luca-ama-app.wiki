@@ -47,6 +47,22 @@ flowchart LR
    - I want to be able to filter by answered
  - As a [moderator] I want to [remove a question from the queue] so that [I can manage the quality of questions]
    - If a question has been answered it cannot be removed from the queue
+
+```mermaid
+flowchart LR
+    id1([Open 'Question Queue'])
+    id3[Select Question]
+    id4{Remove<br/>from Queue?}
+    id5[(Save)]
+    id6([End])
+
+    id1 --> id3
+    id3 --> id4
+    id4 -- Yes --> id5
+    id4 -- No --> id3
+    id5 --> id6
+```
+
  - As a [moderator] I want to [mark a question as answered] in the queue so that [I can manage the flow of questions during the event]
    - Question marked answered can be unmarked
    - If question is answered I want it to get unpinned
