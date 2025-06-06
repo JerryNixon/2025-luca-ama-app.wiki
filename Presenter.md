@@ -8,11 +8,11 @@
  - As a [presenter] I want to [view the event details] so that [I understand the context and schedule of the AMA]
    - I can see the event name, open date, and close date
    - I can see the list of moderators and participants
- - As a [presenter] I want to [see the list of submitted questions] so that [I can prepare responses in advance]
+ - As a [presenter] I want to [see the list of submitted questions] so that [I can help the [moderator]]
    - I can view all submitted questions
    - I can see which questions are marked as answered or pinned
  - As a [presenter] I want to [see presenter notes on questions] so that [I can understand moderator guidance or context]
-   - I can view notes added by moderators
+   - I can view notes added by [moderators]
    - Notes are only visible to presenters and moderators
    - Notes are clearly distinguished from public content
  - As a [presenter] I want to [mark a question as answered] so that [I can help manage the flow of the session]
@@ -24,7 +24,7 @@
  - As a [presenter] I want to [filter and search questions] so that [I can quickly find relevant ones to address]
    - I can filter by keyword, vote count, or answered status
    - I can search by keyword or author
- - As a [presenter] I want to [group similar questions] so that [I can address them together efficiently]
+ - As a [presenter] I want to [group similar questions] so that [I can address them together]
    - I can view groups created by moderators
    - I can suggest new groups or merge existing ones
    - I can view AI-generated summaries of grouped questions
