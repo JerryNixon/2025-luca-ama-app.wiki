@@ -109,9 +109,9 @@ flowchart LR
     F --> G
     G --> H 
 ```
- - As a [moderator] I want to [mark a question as answered] in the question list so that [I can manage the flow of questions during the event]
+ - As a [moderator] I want to [mark a question as answered] in the question list so that [It goes to the question answered tabs]
    - Question marked answered can be unmarked
-   - If question is answered I want it to go to a new list
+   - If question is answered I want it to go to a tab while staying in the main one
 
  - As a [moderator] I want to [add a question to the queue] so that [attendees know which questions has been answered]
  - As a [moderator] I want to [pin a question to the top of the queue] so that [I can ensure important or missed questions are addressed]
