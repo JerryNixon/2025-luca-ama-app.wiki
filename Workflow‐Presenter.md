@@ -18,7 +18,7 @@ flowchart TD
 ### Event Dashboard
 ```mermaid
  flowchart TD
-    A[Start] --> B[Access Event Dashboard]
+    A[Main Page] --> B[Access Event Dashboard]
     B --> C[Display Event Name]
     B --> D[Display Open and Close Dates]
     B --> E[Display List of Moderators]
@@ -27,5 +27,7 @@ flowchart TD
     D --> G
     E --> G
     F --> G
-    G --> H[Done] 
+    G --> H[Question list] 
+    %% Styling for clarity
+    style H fill:#cfc,stroke:#333,stroke-width:2px
 ```
