@@ -93,18 +93,17 @@ flowchart TD
 ### Real time updates
 ```mermaid
  flowchart TD
-    A[Start] --> B[Open or Stay on Question Queue Page]
-    B --> C[System Monitors for Updates]
-    C --> D{Update Detected?}
-    D -->|Yes| E[New Questions Added]
-    D -->|Yes| F[Questions Removed]
-    D -->|Yes| G[Questions Reordered]
-    E --> H[Queue Updates Automatically]
-    F --> H
-    G --> H
-    H --> I[Presenter Sees Updated Queue]
-    I --> J[Presenter Stays in Sync with Moderator]
-    J --> K[Done]
-    D -->|No| L[Wait for Next Update]
-    L --> C 
+    A[Question Queue Page] --> B[System Monitors for Updates]
+    B --> C{Update Detected?}
+    C -->|Yes| D[New Questions Added]
+    C -->|Yes| E[Questions Removed]
+    C -->|Yes| F[Questions Reordered]
+    D --> G[Queue Updates Automatically]
+    E --> G
+    F --> G
+    G --> H[Presenter Sees Updated Queue]
+    H --> I[Presenter Stays in Sync with Moderator]
+    I --> J[Done]
+    C -->|No| K[Wait for Next Update]
+    K --> B 
 ```
