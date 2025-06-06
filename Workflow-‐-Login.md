@@ -24,8 +24,8 @@ flowchart TD
     
     B -- "Create New Event" --> C["Enter Event Details"]
     C --> D{"Share Event?"}
-    D -- "Send Link" --> E["Generate & Share Link"]
-    D -- "Add People" --> F["Add Users/Groups from Tenant"]
+    D -- "Send Link" --> E["Generate and Share Link"]
+    D -- "Add People" --> F["Add Users/Groups"]
     E --> G["Go to Question Page"]
     F --> G
 
@@ -37,7 +37,7 @@ flowchart TD
     style A fill:#eef,stroke:#333,stroke-width:2px
     style G fill:#cfc,stroke:#333,stroke-width:2px 
 ```
-### Question queue [Moderator] and [Presenter]
+### Question queue [Moderator]
 ```mermaid
  flowchart TD
     A["Event Created ➜"] --> B{"Actions?"}
@@ -65,4 +65,28 @@ flowchart TD
     style A fill:#eef,stroke:#333,stroke-width:2px
     style D fill:#cfc,stroke:#333,stroke-width:2px
     style F fill:#cfc,stroke:#333,stroke-width:2px 
+```
+### Question filtering and Grouping [Moderator]
+```mermaid
+ flowchart TD
+    A(["Question List"]) --> B{"Action?"}
+    
+    %% Filtering
+    B -- "Filter" --> C(["By Keyword / Author / Votes / Answered"])
+    
+    %% Semantic Search
+    B -- "Semantic Search" --> D(["Find Similar Questions"])
+    D --> E(["Group Visually"])
+    
+    %% Grouping
+    B -- "Group" --> F(["Create Group"])
+    F --> G(["Move In/Out of Queue"])
+    F --> H(["Mark Group as Answered"])
+    F --> I(["Generate Summary"])
+    H --> J(["Group Removed from Queue"])
+    J --> B
+
+    %% Styling
+    style A fill:#eef,stroke:#333,stroke-width:2px
+    style J fill:#cfc,stroke:#333,stroke-width:2px 
 ```
