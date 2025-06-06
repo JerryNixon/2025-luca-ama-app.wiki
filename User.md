@@ -34,3 +34,7 @@
  - As a [user] I want to [receive updates during the event] so that [I stay informed]
    - I get notified when my question is answered
    - I get notified when my question is pinned
+### Workflow
+ - [Log in](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90User#login) 
+ - [Question page](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90User#question-page-user) 
+ - [Add a question](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90User#add-a-question)
