@@ -37,3 +37,32 @@ flowchart TD
     style A fill:#eef,stroke:#333,stroke-width:2px
     style G fill:#cfc,stroke:#333,stroke-width:2px 
 ```
+### Question queue [Moderator] and [Presenter]
+```mermaid
+ flowchart TD
+    A["Event Created ➜"] --> B{"Actions?"}
+
+    %% Answering a question
+    B -- "Select Question → Mark as Answered?" --> C{"Answered?"}
+    C -- Yes --> D["Remove from Queue"]
+    C -- No --> B
+
+    %% Pinning a question
+    B -- "Select Question → Pin?" --> E{"Pin to Top?"}
+    E -- Yes --> F["Move to Top of Queue"]
+    E -- No --> B
+
+    %% Reordering
+    B -- "Select Question → Reorder" --> G["Drag to Desired Spot"]
+
+    %% Filtering
+    B -- "Enter Keyword" --> H["Find Relevant Question"]
+
+    %% Grouping
+    B -- "Group Questions" --> I["Create Group of Similar Questions"]
+
+    %% Styling
+    style A fill:#eef,stroke:#333,stroke-width:2px
+    style D fill:#cfc,stroke:#333,stroke-width:2px
+    style F fill:#cfc,stroke:#333,stroke-width:2px 
+```
