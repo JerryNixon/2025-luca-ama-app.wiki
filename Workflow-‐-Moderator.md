@@ -3,7 +3,7 @@
 
 ```mermaid
 flowchart TD
-    A(["Find AMA Website"]) --> B(["Login Page"])
+    A(["start"]) --> B["Login Page"]
     B --> C{"Login Success?"}
     C -- Yes --> D["Main Page"]
     C -- No --> E{"Retries < 5?"}
