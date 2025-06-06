@@ -59,7 +59,7 @@
  - [Login workflow](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow-%E2%80%90-Login)
  - [Create an event](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow-%E2%80%90-Login#create-an-event-moderator)
  - [Question Queue](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow-%E2%80%90-Login#question-queue-moderator)
- - [Grouping feature]
+ - [Grouping/filtering feature](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow-%E2%80%90-Login#question-filtering-and-grouping-moderator)
 
 
 ### Workflows
