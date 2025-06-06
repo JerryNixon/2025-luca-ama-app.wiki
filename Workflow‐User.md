@@ -40,3 +40,22 @@ flowchart TD
     style A fill:#eef,stroke:#333,stroke-width:2px
     style H fill:#cfc,stroke:#333,stroke-width:2px 
 ```
+### Add a question
+```mermaid
+
+ flowchart TD
+    A["User Chooses to Add a Question"] --> B{"Anonymous or Authenticated?"}
+    
+    B -- "Anonymous" --> C["Enter Question"]
+    C --> D["Save to DB as Anonymous"]
+    
+    B -- "Authenticated" --> E["Enter Question"]
+    E --> F["Save to DB as User"]
+
+    D --> G["Return to Main Page"]
+    F --> G
+
+    %% Styling
+    style A fill:#eef,stroke:#333,stroke-width:2px
+    style G fill:#cfc,stroke:#333,stroke-width:2px 
+```
