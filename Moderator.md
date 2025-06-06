@@ -6,7 +6,7 @@
 
 ### Stories & Acceptance criteria
 
- - ### As a [moderator] I want to [create an event] so that [I can moderate questions]
+ - As a [moderator] I want to [create an event] so that [I can moderate questions]
    - Field: name, open date, close date.
    - Validation: name is required, max of 100 characters
    - Validation: open date is optional
