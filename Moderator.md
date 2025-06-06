@@ -5,11 +5,28 @@
 1. group: a collection of multiple similar questions
 
 ### Stories & Acceptance criteria
- - As a [moderator] I want to [create an event] so that [I can moderate questions]
+
+ - ### As a [moderator] I want to [create an event] so that [I can moderate questions]
    - Field: name, open date, close date.
    - Validation: name is required, max of 100 characters
    - Validation: open date is optional
    - Validation: close date must be after open date
+
+```mermaid
+flowchart LR
+    id1([Click 'New'])
+    id3[Edit]
+    id4{Valid?}
+    id5[(Save)]
+    id6([End])
+
+    id1 --> id3
+    id3 --> id4
+    id4 -- Yes --> id5
+    id5 --> id6
+    id4 -- No --> id3
+```
+
  - As a [moderator] I want to [grant access to the event] so that [the right participants can join the AMA]
    - I can add users to the event from the Microsoft tenant
    - I can add groups to the event from Microsoft tenant
