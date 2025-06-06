@@ -43,12 +43,12 @@ flowchart TD
     A["Event Created ➜"] --> B{"Actions?"}
 
     %% Answering a question
-    B -- "Select Question → Mark as Answered?" --> C{"Answered?"}
+    B -- "Select Question" --> C{"Answered?"}
     C -- Yes --> D["Remove from Queue"]
     C -- No --> B
 
     %% Pinning a question
-    B -- "Select Question → Pin?" --> E{"Pin to Top?"}
+    B -- "Select Question" --> E{"Pin to Top?"}
     E -- Yes --> F["Move to Top of Queue"]
     E -- No --> B
 
@@ -60,6 +60,9 @@ flowchart TD
 
     %% Grouping
     B -- "Group Questions" --> I["Create Group of Similar Questions"]
+
+    %% Speaker note
+    B -- "add note" --> J["visible to Moderator and Presenter only"]
 
     %% Styling
     style A fill:#eef,stroke:#333,stroke-width:2px
