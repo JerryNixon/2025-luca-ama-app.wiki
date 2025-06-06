@@ -1,46 +1,34 @@
 ```
-
 QUESTION LIST
---
-Question 1... [upvote][votes:8](mod:[enqueue])(author:[edit][delete])
+---
+TABS: [ALL][STARS ONLY][ANSWERED]
+[FILTER _____: question text, semantic & author ]
+[SORT: Star, Votes, Authors]
+[[+] SHOW SIMILAR]
+---
+Question 1... [upvote][votes:8](mod:[add ⭐][remove ⭐][mark as answered][stage])(author:[edit][delete])
 
-Question 2... [upvote][votes:8](mod:[enqueue])(author:[edit][delete])
+Question 2... [upvote][votes:8](mod:[add ⭐][remove ⭐][mark as answered][stage])(author:[edit][delete])
 [+]
  - Question 1...
 
-Question 3... [upvote][votes:8](mod:[enqueue])(author:[edit][delete])
-[+]
- - Question 1...
- - Question 4...
-
-Question 4... [upvote][votes:8](mod:[enqueue])(author:[edit][delete])
-
-QUESTION QUEUE
---
-CURRENT
-Question 3... [votes:8][remove][mark as answered]
-"This is my custom note"
+Question 3... [upvote][votes:8](mod:[add ⭐][remove ⭐][mark as answered][stage])(author:[edit][delete])
 [+]
  - Question 1...
  - Question 4...
 
-NEXT
-Question 2... [votes:8][remove][mark as answered]
-"This is my custom note"
-[+]
- - Question 1...
+Question 4... [upvote][votes:8](mod:[add ⭐][remove ⭐][mark as answered][stage])(author:[edit][delete])
 
-QUEUE
-Question 1... [votes:8][remove][move-to-next][mark as answered]
-"This is my custom note"
 
 Stage - "Now playing"
---- (always shows top question)
+--- 
+Tabs: [NOW PLAYING][ANSWERED QUESTIONS][SEARCH QUESTIONS]
+Includes "Summary of event" (number of questions, answers, votes, etc, minutes so far, minutes, left)
+---
 Question 3... 
 "This is my custom note"
 [+]
  - Question 1...
  - Question 4...
-
 
 ```
