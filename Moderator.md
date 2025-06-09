@@ -66,7 +66,7 @@ flowchart LR
     A([Click 'Delete Event'])
     B{"Are you sure?"}
     C[Confirm Deletion]
-    D[Remove Event from Database]
+    D[(Remove Event from Database)]
     E([End])
     F[Cancel]
 
@@ -158,10 +158,9 @@ flowchart LR
     D[Enter Note Text]
     E[Save Note]
     F[Note is Visible to Moderator & Presenter Only]
-    G[AI Generates Summary of Question]
-    H([Done])
+    G([Done])
 
-    A --> B --> C --> D --> E --> F --> G --> H 
+    A --> B --> C --> D --> E --> F --> G
 ```
  - As a [moderator] I want to [add a star to a question] in the question list so that [I can highlight it as important]
    - Star toggle must reflect immediately
@@ -222,9 +221,6 @@ flowchart LR
     C -- Yes --> D --> E --> F
     C -- No --> G --> F 
 ```
- - As a [moderator] I want to [share a link to the event] so that [others can easily join]
-   - I want the link to be only accessible by Microsoft tenant
-   - Clicking on the link implicitly grants access to the event
 
 ### Workflows
  - [Login workflow](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow-%E2%80%90-Moderator)
