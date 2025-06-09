@@ -14,3 +14,9 @@ flowchart TD
     id5{question}
     id6[(database)]
 ```
+## Stories and Flowcharts for Personas
+ - [moderator](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Moderator)
+ - [User](https://github.com/JerryNixon/2025-luca-ama-app/wiki/User)
+ - [Presenter](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Presenter)
+ - [Engineer](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Engineer)
+ - [System](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Systems
