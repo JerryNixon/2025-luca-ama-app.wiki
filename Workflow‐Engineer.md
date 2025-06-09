@@ -1,5 +1,4 @@
-nn
-### Copilot Answer
+
 ```mermaid
  flowchart TD
     A[Start: Define Requirements] --> B[Design System Architecture]
