@@ -1,5 +1,7 @@
 Welcome to the 2025-luca-ama-app wiki!
-## definitions:
+## Intro:
+This wiki contains detailed profiles of each Persona involved in the AMA website I'm building. For each Persona, you'll find their backstory, validation criteria, and a flowchart illustrating how their story will unfold within the AMA experience.
+## Definitions:
 1. question list: list for the [user]s
 1. question queue: list for the [moderator] that is curated and only visible to the [moderator]
 1. group: a collection of multiple similar questions
