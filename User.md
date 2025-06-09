@@ -1,21 +1,49 @@
 # User
-### Definitions:
-1. question list: list for the [user]s
-1. question queue: list for the [moderator] that is curated and only visible to the [moderator]
-1. group: a collection of multiple similar questions
+
 ### Stories & Acceptance Criterias
 
  - As a [user] I want to [join an event] so that [I can participate in the AMA]
    - I can accept the invite shared by the [moderator]
    - I can access the event via a shared link
    - Validation: I must be part of the Microsoft tenant to access
+```mermaid
+
+ flowchart LR
+    id1([Receive Invite or Link])
+    id2{Microsoft Tenant?}
+    id3([Access Event])
+    id4([End])
+    id5([Show Error])
+
+    id1 --> id2
+    id2 -- Yes --> id3
+    id3 --> id4
+    id2 -- No --> id5
+    id5 --> id4 
+```
  - As a [user] I want to [log in] so I can [be authenticated]
    - I can enter my credentials and be authenticated 
+```mermaid
+
+flowchart LR
+    id1([Enter Credentials])
+    id2{Valid Credentials?}
+    id3([Authenticated])
+    id4([Show Error])
+    id5([End])
+
+    id1 --> id2
+    id2 -- Yes --> id3
+    id3 --> id5
+    id2 -- No --> id4
+    id4 --> id5 
+```
  - As a [user] I want to [see the list of submitted questions] so that [I can follow the discussion]
    - I can view all questions submitted to the event by the other [users]
    - I can see who asked the question (or if it is anonymous)
    - I can see which questions are marked as answered by the [moderator]
    - I can see which questions are pinned by the [moderator]
+```mermaid
  - As a [user] I want to [upvote questions] so that [popular questions rise to the top]
    - I can upvote any question once
    - I can remove my upvote
