@@ -49,7 +49,7 @@ flowchart LR
     A([Click 'Edit Event'])
     B[Edit Name, Open/Close Date]
     C{Valid?}
-    D[(Save Changes)]
+    D[(Save)]
     E([End])
     
     A --> B
@@ -65,8 +65,8 @@ flowchart LR
  flowchart LR
     A([Click 'Delete Event'])
     B{"Are you sure?"}
-    C[Confirm Deletion]
-    D[(Remove Event from Database)]
+    C[Confirm]
+    D[(Remove Event)]
     E([End])
     F[Cancel]
 
@@ -211,7 +211,7 @@ flowchart LR
  flowchart LR
     A([View Question List])
     B[Identify Parent Question]
-    C{Is [+] Toggle Visible?}
+    C{Is "+" Toggle Visible?}
     D[Click [+] Toggle]
     E[Reveal Grouped Questions]
     F([Done])
