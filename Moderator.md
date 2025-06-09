@@ -1,8 +1,4 @@
 # Moderator
-### definitions:
-1. question list: list for the [user]s
-1. question queue: list for the [moderator] that is curated and only visible to the [moderator]
-1. group: a collection of multiple similar questions
 
 ### Stories & Acceptance criteria
 
@@ -109,28 +105,123 @@ flowchart LR
     F --> G
     G --> H 
 ```
+ - As a [moderator] I want to [sort questions by stars, votes, or author] in the question list so that [I can prioritize what to review].
+   - Sort options must be one of: [Stars, Votes, Author]
+   - Sorting must update the list immediately
+```mermaid
+ flowchart LR
+    A([Open Sort Menu])
+    B{Select Sort Option}
+    C[Sort by Stars]
+    D[Sort by Votes]
+    E[Sort by Author]
+    F[Apply Sort]
+    G([Done])
+
+    A --> B
+    B --> C --> F
+    B --> D --> F
+    B --> E --> F
+    F --> G 
+```
+
  - As a [moderator] I want to [mark a question as answered] in the question list so that [It goes to the question answered tabs]
    - Question marked answered can be unmarked
    - If question is answered I want it to go to a tab while staying in the main one
 
- - As a [moderator] I want to [add a question to the queue] so that [attendees know which questions has been answered]
- - As a [moderator] I want to [pin a question to the top of the queue] so that [I can ensure important or missed questions are addressed]
-   - If question is answered I want it to get unpinned 
- - As a [moderator] I want to [reorder the question queue] so that [I can control decide the order of questions]
-   - I want to drag and drop the question in the desired order
- - As a [moderator] I want to [find similar questions in the question list] so that [I can reduce redundancy and group related topics]
-   - I want this to be a semantic search 
-   - I want the similar questions to be visually grouped
- - As a [moderator] I want to [group similar questions in the question list] so that [I can manage and respond to related questions more efficiently]
-   - I want to create a group of similar questions in the question list
-   - I want to be able to mark a whole group as answered 
-   - I want to move a whole group into the queue
-   - I want to move a whole group out of the queue
-   - I want summary of all the questions in the question group to be automatically created
+
+```mermaid
+ flowchart LR
+    A([View Question List])
+    B[Select a Question]
+    C[Click Mark as Answered]
+    D{Is the question on stage?}
+    G[Remove from stage]
+    E[Move Question to Answered Tab]
+    F([Done])
+
+    A --> B --> C --> D
+    D -- Yes --> G --> E --> F
+    D -- No --> E --> F 
+
+```
  - As a [moderator] I want to [add a presenters note to a question] so that [I have context or guidance when answering]
    - I want it obvious in the UI
    - I want it to only be visible to the [moderator] and the [presenter]
    - I want an AI summary of the question
+```mermaid
+
+ flowchart LR
+    A([View Question List])
+    B[Select a Question]
+    C[Click Add Note]
+    D[Enter Note Text]
+    E[Save Note]
+    F[Note is Visible to Moderator & Presenter Only]
+    G[AI Generates Summary of Question]
+    H([Done])
+
+    A --> B --> C --> D --> E --> F --> G --> H 
+```
+ - As a [moderator] I want to [add a star to a question] in the question list so that [I can highlight it as important]
+   - Star toggle must reflect immediately
+   - Starred questions appear in the "Stars Only" tab
+```mermaid
+ flowchart LR
+    A([View Question List])
+    B[Select a Question]
+    C[Click Add Star]
+    D[Question is Starred]
+    E([Done])
+
+    A --> B --> C --> D --> E 
+```
+ - As a [moderator] I want to [remove a star from a question] in the question list so that [it is no longer marked as important]
+   - Star toggle must reflect immediately
+   - Question is removed from the "Stars Only" tab
+```mermaid
+
+ flowchart LR
+    A([View Question List])
+    B[Select a Starred Question]
+    C[Click Remove Star]
+    D[Question is Unstarred]
+    E([Done])
+
+    A --> B --> C --> D --> E 
+```
+ - As a [moderator] I want to [stage a question] in the question list so that [it appears in the “Now Playing” section]
+   - Only one question can be staged at a time
+   - Staged question must appear in the "Now Playing" tab
+```mermaid
+flowchart LR
+    A([View Question List])
+    B[Select a Question]
+    C[Click Stage]
+    D[Replace Previous Staged Question]
+    E[Question Appears in Now Playing]
+    F([Done])
+
+    A --> B --> C --> D --> E --> F 
+```
+ - As a [moderator] I want to [view grouped questions under a parent question] in the question list so that [I can manage them more easily].
+   - Parent question must display a [+] toggle
+   - Clicking [+] reveals grouped questions
+```mermaid
+
+ flowchart LR
+    A([View Question List])
+    B[Identify Parent Question]
+    C{Is [+] Toggle Visible?}
+    D[Click [+] Toggle]
+    E[Reveal Grouped Questions]
+    F([Done])
+    G[Show Error or Do Nothing]
+
+    A --> B --> C
+    C -- Yes --> D --> E --> F
+    C -- No --> G --> F 
+```
  - As a [moderator] I want to [share a link to the event] so that [others can easily join]
    - I want the link to be only accessible by Microsoft tenant
    - Clicking on the link implicitly grants access to the event
