@@ -38,22 +38,48 @@ flowchart LR
     id2 -- No --> id4
     id4 --> id5 
 ```
+ - As a [user] I want to [view event details] so that [I know when and where to participate]
+I can see the event name
+   - I can see the event name
+   - I can see the open and close dates
+```mermaid
+ flowchart LR
+    A([Main Page]) --> B[Open Event]
+    B --> C[Show Name]
+    B --> D[Show Dates]
+    C --> E[View Questions]
+    D --> E
+
+    %% Styling for clarity
+    style E fill:#cfc,stroke:#333,stroke-width:2px 
+```
  - As a [user] I want to [see the list of submitted questions] so that [I can follow the discussion]
    - I can view all questions submitted to the event by the other [users]
    - I can see who asked the question (or if it is anonymous)
    - I can see which questions are marked as answered by the [moderator]
-
 ```mermaid
-
  flowchart LR
     start([Start])
     display[Questions List]
     showAsker[Name or Anonymous]
-    showAnswered[Answered Status]
+    showAnswered[[Answered Status]]
     stop([Stop])
 
     start -->  display
     display --> showAsker --> showAnswered --> stop 
+```
+ - As a [user] I want to [see which questions are answered] so that [I can follow the discussion]
+   - Answered questions are clearly marked
+   - Answered questions appear in a separate tab
+```mermaid
+ flowchart LR
+    start([Start])
+    load[Question List]
+    mark[Show Answered Tag]
+    tab[Show in Answered Tab]
+    stop([Stop])
+
+    start --> load --> mark --> tab --> stop 
 ```
  - As a [user] I want to [upvote questions] so that [popular questions rise to the top]
    - I can upvote any question once
@@ -66,7 +92,7 @@ flowchart LR
     checkOwner{My question?}
     errorSelf[Error]
     checkVote{Already upvoted?}
-    voteChoice{Upvote?}
+    voteChoice{Change}
     removeVote[Remove Upvote]
     addVote[Add Upvote]
     saveDb[(Save)]
@@ -82,7 +108,7 @@ flowchart LR
 ```
  - As a [user] I want to [search for questions] so that [I can avoid duplicates]
    - I can search by keyword
-```
+```mermaid
  flowchart LR
     start([Start])
     input[Keyword]
@@ -91,6 +117,41 @@ flowchart LR
     stop([Stop])
 
     start --> input --> search --> show --> stop 
+```
+ - As a [user] I want to [see related questions grouped] so that [I can explore similar topics]
+   - Grouped questions are expandable under a parent
+```mermaid
+
+flowchart LR
+    start([Start])
+    list[Question List]
+    parent[Parent Question with +]
+    toggle{Toggle Clicked?}
+    expand[Show Grouped Questions]
+    stop([Stop])
+
+    start --> list --> parent --> toggle
+    toggle -- Yes --> expand --> stop
+    toggle -- No --> stop 
+```
+ - As a [user] I want to [submit a question] so that [I can participate in the discussion]
+   - I can write and submit a question
+   - I can choose to be anonymous
+```mermaid
+ flowchart LR
+    start([Start])
+    open[Open Event]
+    write[Write Question]
+    anon{Anonymous?}
+    markAnon[Mark as Anonymous]
+    submit[Submit]
+    save[(Save)]
+    stop([Stop])
+
+    start --> open --> write --> anon
+    anon -- Yes --> markAnon --> submit
+    anon -- No --> submit
+    submit --> save --> stop 
 ```
  - As a [user] I want to [edit] so that [I can correct mistakes]
    - I can edit my question before it is answered by the [moderator]
@@ -139,24 +200,32 @@ flowchart LR
     answered -- Yes --> notify --> stop
     answered -- No --> wait 
 ```
- - As a [user] I want to [view event details] so that [I know when and where to participate]
-I can see the event name
-   - I can see the event name
-   - I can see the open and close dates
- - As a [user] I want to [submit a question] so that [I can participate in the discussion]
-   - I can write and submit a question
-   - I can choose to be anonymous
- - As a [user] I want to [see which questions are answered] so that [I can follow the discussion]
-   - Answered questions are clearly marked
-   - I can remove my upvote
-   - Answered questions appear in a separate tab
+
  - As a [user] I want to [see starred questions] so that [I can focus on important topics]
    - Starred questions have an apparent star
    - I can filter or view only starred questions
+```mermaid
+ flowchart LR
+    start([Start])
+    list[Question List]
+    mark[Show Star Icon]
+    filter[[Filter by Starred]]
+    stop([Stop])
+
+    start --> list --> mark --> filter --> stop 
+```
  - As a [user] I want to [see the current question being discussed] so that [I can follow the live conversation]
    - The staged question appears in a “Now Playing” section
- - As a [user] I want to [see related questions grouped] so that [I can explore similar topics]
-   - Grouped questions are expandable under a parent
+```mermaid
+ flowchart LR
+    start([Start])
+    list[Question List]
+    stage[Show Staged Question]
+    nowPlaying[[Now Playing Section]]
+    stop([Stop])
+
+    start --> list --> stage --> nowPlaying --> stop 
+```
 
 
 ### Workflow
