@@ -9,7 +9,7 @@
 ```mermaid
 
  flowchart LR
-    id1([Receive Invite or Link])
+    id1([Receive Link])
     id2{Microsoft Tenant?}
     id3([Access Event])
     id4([End])
@@ -64,35 +64,82 @@ flowchart LR
  flowchart LR
     start([Start])
     view[View Question]
-    checkOwner{Is this my question?}
-    errorSelf[Error: own question]
+    checkOwner{My question?}
+    errorSelf[Error]
     checkVote{Already upvoted?}
-    voteChoice{Remove upvote or keep as is?}
+    voteChoice{Upvote?}
     removeVote[Remove Upvote]
     addVote[Add Upvote]
-    saveDb[Save]
+    saveDb[(Save)]
     stop([Stop])
 
     start --> view --> checkOwner
     checkOwner -- Yes --> errorSelf --> stop
     checkOwner -- No --> checkVote
     checkVote -- Yes --> voteChoice
-    voteChoice -- "Remove" --> removeVote --> stop
+    voteChoice -- "Remove" --> removeVote --> saveDb
     voteChoice -- "Keep" --> stop
-    checkVote -- No --> addVote --> stop 
+    checkVote -- No --> addVote --> saveDb --> stop
 ```
  - As a [user] I want to [search for questions] so that [I can avoid duplicates]
    - I can search by keyword
-   - I can see similar questions grouped together
+```
+ flowchart LR
+    start([Start])
+    input[Keyword]
+    search[[Search]]
+    show[Results]
+    stop([Stop])
 
+    start --> input --> search --> show --> stop 
+```
  - As a [user] I want to [edit] so that [I can correct mistakes]
    - I can edit my question before it is answered by the [moderator]
+```mermaid
+ flowchart LR
+    start([Start])
+    view[View My Question]
+    checkAnswered{Answered?}
+    error[Error: Locked]
+    edit[Edit Question]
+    save[(Save)]
+    stop([Stop])
+
+    start --> view --> checkAnswered
+    checkAnswered -- Yes --> error --> stop
+    checkAnswered -- No --> edit --> save --> stop 
+```
  - As a [user] I want to [delete my question] so that [I can remove the question from the question list]
    - I can delete my question before it is answered
-#### should I be able to delete after it was answered?
+```mermaid
+ flowchart LR
+    start([Start])
+    view[View My Question]
+    checkAnswered{Answered?}
+    error[Error: Locked]
+    delete[Delete Question]
+    save[(Save)]
+    stop([Stop])
+
+    start --> view --> checkAnswered
+    checkAnswered -- Yes --> error --> stop
+    checkAnswered -- No --> delete --> save --> stop 
+```
  - As a [user] I want to [receive updates during the event] so that [I stay informed]
    - I get notified when my question is answered
-   - I get notified when my question is pinned
+```mermaid
+ flowchart LR
+    start([Start])
+    ask[Submit Question]
+    wait[Wait for Answer]
+    answered{Answered?}
+    notify[Notify User]
+    stop([Stop])
+
+    start --> ask --> wait --> answered
+    answered -- Yes --> notify --> stop
+    answered -- No --> wait 
+```
 ### Workflow
  - [Log in](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90User#login) 
  - [Question page](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90User#question-page-user) 
