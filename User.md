@@ -213,7 +213,8 @@ flowchart LR
 
     start --> list --> mark --> filter --> stop 
 ```
-Filter;
+ - Filter;
+
 ```mermaid
 
 flowchart LR
@@ -232,7 +233,7 @@ flowchart LR
     D --> G
     E --> G
     
- ```
+```
 
  - As a [user] I want to [see the current question being discussed] so that [I can follow the live conversation]
    - The staged question appears in a “Now Playing” section
