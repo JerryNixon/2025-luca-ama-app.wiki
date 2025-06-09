@@ -47,13 +47,12 @@ flowchart LR
 
  flowchart LR
     start([Start])
-    access[[Submitted Questions]]
-    display[Display Questions List]
+    display[Questions List]
     showAsker[Name or Anonymous]
     showAnswered[Answered Status]
     stop([Stop])
 
-    start --> access --> display
+    start -->  display
     display --> showAsker --> showAnswered --> stop 
 ```
  - As a [user] I want to [upvote questions] so that [popular questions rise to the top]
@@ -140,6 +139,26 @@ flowchart LR
     answered -- Yes --> notify --> stop
     answered -- No --> wait 
 ```
+ - As a [user] I want to [view event details] so that [I know when and where to participate]
+I can see the event name
+   - I can see the event name
+   - I can see the open and close dates
+ - As a [user] I want to [submit a question] so that [I can participate in the discussion]
+   - I can write and submit a question
+   - I can choose to be anonymous
+ - As a [user] I want to [see which questions are answered] so that [I can follow the discussion]
+   - Answered questions are clearly marked
+   - I can remove my upvote
+   - Answered questions appear in a separate tab
+ - As a [user] I want to [see starred questions] so that [I can focus on important topics]
+   - Starred questions have an apparent star
+   - I can filter or view only starred questions
+ - As a [user] I want to [see the current question being discussed] so that [I can follow the live conversation]
+   - The staged question appears in a “Now Playing” section
+ - As a [user] I want to [see related questions grouped] so that [I can explore similar topics]
+   - Grouped questions are expandable under a parent
+
+
 ### Workflow
  - [Log in](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90User#login) 
  - [Question page](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90User#question-page-user) 
