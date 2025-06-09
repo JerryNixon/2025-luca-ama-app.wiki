@@ -64,7 +64,7 @@ flowchart LR
 ```mermaid
  flowchart LR
     A([Click 'Delete Event'])
-    B{"Are you sure?"}
+    B{"Sure?"}
     C[Confirm]
     D[(Remove Event)]
     E([End])
@@ -85,25 +85,22 @@ flowchart LR
 ```mermaid
 
 flowchart LR
-    A([Open Question Filter Panel])
-    B{Choose Filter Type}
-    C[Filter by Keyword]
-    D[Filter by Author]
-    E[Sort by Votes]
-    F[Filter by Answered Status]
-    G[View Filtered Results]
-    H([Done])
+    A([Question Filter Panel])
+    B{Filter by}
+    C[Keyword]
+    D[Author]
+    E[Answered Status]
+    G([Done])
 
     A --> B
     B --> C
     B --> D
     B --> E
-    B --> F
     C --> G
     D --> G
     E --> G
-    F --> G
-    G --> H 
+    
+   
 ```
  - As a [moderator] I want to [sort questions by stars, votes, or author] in the question list so that [I can prioritize what to review].
    - Sort options must be one of: [Stars, Votes, Author]
@@ -111,10 +108,10 @@ flowchart LR
 ```mermaid
  flowchart LR
     A([Open Sort Menu])
-    B{Select Sort Option}
-    C[Sort by Stars]
-    D[Sort by Votes]
-    E[Sort by Author]
+    B{Sort by}
+    C[Stars]
+    D[Votes]
+    E[Author]
     F[Apply Sort]
     G([Done])
 
@@ -132,9 +129,9 @@ flowchart LR
 
 ```mermaid
  flowchart LR
-    A([View Question List])
-    B[Select a Question]
-    C[Click Mark as Answered]
+    A([Question List])
+    B[Select Question]
+    C[Mark as Answered]
     D{Is the question on stage?}
     G[Remove from stage]
     E[Move Question to Answered Tab]
@@ -152,12 +149,12 @@ flowchart LR
 ```mermaid
 
  flowchart LR
-    A([View Question List])
-    B[Select a Question]
-    C[Click Add Note]
+    A([Question List])
+    B[Select Question]
+    C[Add Note]
     D[Enter Note Text]
-    E[Save Note]
-    F[Note is Visible to Moderator & Presenter Only]
+    E[(Save Note)]
+    F[Visible Moderator/Presenter Only]
     G([Done])
 
     A --> B --> C --> D --> E --> F --> G
@@ -167,13 +164,13 @@ flowchart LR
    - Starred questions appear in the "Stars Only" tab
 ```mermaid
  flowchart LR
-    A([View Question List])
+    A([Question List])
     B[Select a Question]
-    C[Click Add Star]
+    C[Add Star]
     D[Question is Starred]
-    E([Done])
-
-    A --> B --> C --> D --> E 
+    E[(Save)]
+    F([Done])
+    A --> B --> C --> D --> E --> F
 ```
  - As a [moderator] I want to [remove a star from a question] in the question list so that [it is no longer marked as important]
    - Star toggle must reflect immediately
@@ -181,21 +178,22 @@ flowchart LR
 ```mermaid
 
  flowchart LR
-    A([View Question List])
+    A([Question List])
     B[Select a Starred Question]
-    C[Click Remove Star]
+    C[Remove Star]
     D[Question is Unstarred]
-    E([Done])
+    E[(Save)]
+    F([Done])
 
-    A --> B --> C --> D --> E 
+    A --> B --> C --> D --> E --> F
 ```
  - As a [moderator] I want to [stage a question] in the question list so that [it appears in the “Now Playing” section]
    - Only one question can be staged at a time
    - Staged question must appear in the "Now Playing" tab
 ```mermaid
 flowchart LR
-    A([View Question List])
-    B[Select a Question]
+    A([Question List])
+    B[Select Question]
     C[Click Stage]
     D[Replace Previous Staged Question]
     E[Question Appears in Now Playing]
@@ -209,17 +207,17 @@ flowchart LR
 ```mermaid
 
  flowchart LR
-    A([View Question List])
-    B[Identify Parent Question]
-    C{Is "+" Toggle Visible?}
-    D[Click [+] Toggle]
+    A([Question List])
+    B[Parent Question]
+    C{Is + Toggle Visible?}
+    D[Click +]
     E[Reveal Grouped Questions]
     F([Done])
-    G[Show Error or Do Nothing]
+    
 
     A --> B --> C
     C -- Yes --> D --> E --> F
-    C -- No --> G --> F 
+    C -- No --> F 
 ```
 
 ### Workflows
