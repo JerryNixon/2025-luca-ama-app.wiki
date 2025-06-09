@@ -75,7 +75,7 @@ I can see the event name
  flowchart LR
     start([Start])
     load[Question List]
-    mark[Show Answered Tag]
+    mark[Answered Tag]
     tab[Show in Answered Tab]
     stop([Stop])
 
