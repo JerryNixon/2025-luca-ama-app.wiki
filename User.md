@@ -47,11 +47,10 @@ I can see the event name
     A([Main Page]) --> B[Open Event]
     B --> C[Show Name]
     B --> D[Show Dates]
-    C --> E[View Questions]
+    C --> E[[Question List]]
     D --> E
 
-    %% Styling for clarity
-    style E fill:#cfc,stroke:#333,stroke-width:2px 
+ 
 ```
  - As a [user] I want to [see the list of submitted questions] so that [I can follow the discussion]
    - I can view all questions submitted to the event by the other [users]
@@ -88,7 +87,7 @@ I can see the event name
 ```mermaid
  flowchart LR
     start([Start])
-    view[View Question]
+    view[Question List]
     checkOwner{My question?}
     errorSelf[Error]
     checkVote{Already upvoted?}
@@ -214,6 +213,26 @@ flowchart LR
 
     start --> list --> mark --> filter --> stop 
 ```
+```mermaid
+
+flowchart LR
+    A([Question Filter Panel])
+    B{Filter by}
+    C[Keyword]
+    D[Author]
+    E[Answered Status]
+    G([Done])
+
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    C --> G
+    D --> G
+    E --> G
+    
+ ```
+
  - As a [user] I want to [see the current question being discussed] so that [I can follow the live conversation]
    - The staged question appears in a “Now Playing” section
 ```mermaid
