@@ -195,8 +195,8 @@ flowchart LR
     A([Question List])
     B[Select Question]
     C[Click Stage]
-    D[Replace Previous Staged Question]
-    E[Question Appears in Now Playing]
+    D[Replace Staged Question]
+    E[Appears in Now Playing]
     F([Done])
 
     A --> B --> C --> D --> E --> F 
