@@ -42,12 +42,45 @@ flowchart LR
    - I can view all questions submitted to the event by the other [users]
    - I can see who asked the question (or if it is anonymous)
    - I can see which questions are marked as answered by the [moderator]
-   - I can see which questions are pinned by the [moderator]
+
 ```mermaid
+
+ flowchart LR
+    start([Start])
+    access[Access Event Page]
+    load[[Load Submitted Questions]]
+    display[Display Questions List]
+    showAsker[Show Askers or Anonymous]
+    showAnswered[Show Answered Status]
+    stop([Stop])
+
+    start --> access --> load --> display
+    display --> showAsker --> showAnswered --> stop 
+```
  - As a [user] I want to [upvote questions] so that [popular questions rise to the top]
    - I can upvote any question once
    - I can remove my upvote
    - I cannot upvote my own question
+```mermaid
+ flowchart LR
+    start([Start])
+    view[View Question]
+    checkOwner{Is this my question?}
+    errorSelf[Error: own question]
+    checkVote{Already upvoted?}
+    voteChoice{Remove upvote or keep as is?}
+    removeVote[Remove Upvote]
+    addVote[Add Upvote]
+    stop([Stop])
+
+    start --> view --> checkOwner
+    checkOwner -- Yes --> errorSelf --> stop
+    checkOwner -- No --> checkVote
+    checkVote -- Yes --> voteChoice
+    voteChoice -- "Remove" --> removeVote --> stop
+    voteChoice -- "Keep" --> stop
+    checkVote -- No --> addVote --> stop 
+```
  - As a [user] I want to [report questions] so that [inappropriate or irrelevant content can be reviewed and removed]
    - I can report any question that I did not submit
    - Reported questions are flagged for the [moderator] to review
