@@ -47,14 +47,13 @@ flowchart LR
 
  flowchart LR
     start([Start])
-    access[Access Event Page]
-    load[[Load Submitted Questions]]
+    access[[Submitted Questions]]
     display[Display Questions List]
-    showAsker[Show Askers or Anonymous]
-    showAnswered[Show Answered Status]
+    showAsker[Name or Anonymous]
+    showAnswered[Answered Status]
     stop([Stop])
 
-    start --> access --> load --> display
+    start --> access --> display
     display --> showAsker --> showAnswered --> stop 
 ```
  - As a [user] I want to [upvote questions] so that [popular questions rise to the top]
@@ -71,6 +70,7 @@ flowchart LR
     voteChoice{Remove upvote or keep as is?}
     removeVote[Remove Upvote]
     addVote[Add Upvote]
+    saveDb[Save]
     stop([Stop])
 
     start --> view --> checkOwner
@@ -81,13 +81,10 @@ flowchart LR
     voteChoice -- "Keep" --> stop
     checkVote -- No --> addVote --> stop 
 ```
- - As a [user] I want to [report questions] so that [inappropriate or irrelevant content can be reviewed and removed]
-   - I can report any question that I did not submit
-   - Reported questions are flagged for the [moderator] to review
-   - I can select a reason for reporting (offensive, off-topic)
  - As a [user] I want to [search for questions] so that [I can avoid duplicates]
    - I can search by keyword
    - I can see similar questions grouped together
+
  - As a [user] I want to [edit] so that [I can correct mistakes]
    - I can edit my question before it is answered by the [moderator]
  - As a [user] I want to [delete my question] so that [I can remove the question from the question list]
