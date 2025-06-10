@@ -106,8 +106,10 @@ title: Filter Question List
 ---
 flowchart LR
     A([Type in 'Filter'])
+    subgraph filtering [ ]
     B[Keyword<br/>Author<br/>Answered status]
     C[Apply]
+     end
     D([Done])
 
     A -- Choose --> B
@@ -124,10 +126,12 @@ title: Sort Question List
  flowchart LR
     A([Open Sort Menu])
     B{Sort by}
+    subgraph sort [ ]
     C[Stars]
     D[Votes]
     E[Author]
     F[Apply Sort]
+    end
     G([Done])
 
     A --> B
@@ -166,13 +170,17 @@ flowchart LR
    - I want it to only be visible to the [moderator] and the [presenter]
    - I want an AI summary of the question
 ```mermaid
-
+---
+title: Presenter Notes
+---
  flowchart LR
     A([Question List])
     B[Select Question]
-    C[Add Note]
+    subgraph Note [ ]
+    C[Add Note]
     D[Enter Note Text]
     E[(Save Note)]
+    end
     F[Visible Moderator/Presenter Only]
     G([Done])
 
@@ -182,12 +190,17 @@ flowchart LR
    - Star toggle must reflect immediately
    - Starred questions appear in the "Stars Only" tab
 ```mermaid
+---
+title: Star Question
+---
  flowchart LR
     A([Question List])
     B[Select a Question]
+    subgraph Star [ ]
     C[Add Star]
     D[Question is Starred]
     E[(Save)]
+    end
     F([Done])
     A --> B --> C --> D --> E --> F
 ```
@@ -195,13 +208,17 @@ flowchart LR
    - Star toggle must reflect immediately
    - Question is removed from the "Stars Only" tab
 ```mermaid
-
+---
+title: Remove star
+---
  flowchart LR
     A([Question List])
     B[Select a Starred Question]
+    subgraph removed
     C[Remove Star]
     D[Question is Unstarred]
     E[(Save)]
+    end
     F([Done])
 
     A --> B --> C --> D --> E --> F
@@ -210,11 +227,16 @@ flowchart LR
    - Only one question can be staged at a time
    - Staged question must appear in the "Now Playing" tab
 ```mermaid
+---
+title: Stage Question
+---
 flowchart LR
     A([Question List])
     B[Select Question]
+    subgraph Stage [ ]
     C[Click Stage]
     D[Replace Staged Question]
+    end
     E[Appears in Now Playing]
     F([Done])
 
@@ -228,8 +250,10 @@ flowchart LR
  flowchart LR
     A([Question List])
     B[Parent Question]
+    subgraph Toggle [ ]
     C{Is + Toggle Visible?}
     D[Click +]
+    end
     E[Reveal Grouped Questions]
     F([Done])
     
