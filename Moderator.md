@@ -85,7 +85,7 @@ flowchart LR
 
 flowchart LR
     A([Type in 'Filter'])
-    B[Select `Keyword`, `Author`,<br/>and/or `Answered Status`]
+    B[Select Keyword, Author,<br/>or Answered Status]
     C[Filter]
     D([Done])
 
