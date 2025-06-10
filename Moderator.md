@@ -86,7 +86,7 @@ flowchart LR
 flowchart LR
     A([Type in 'Filter'])
     B[Select Keyword, Author,<br/>or Answered Status]
-    C[Filter]
+    C[Apply Filter]
     D([Done])
 
     A --> B
