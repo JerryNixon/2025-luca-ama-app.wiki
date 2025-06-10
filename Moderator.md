@@ -13,7 +13,7 @@ flowchart LR
     id1([Click 'New'])
     id3[Edit]
     id4{Valid?}
-    id5[Auto-add Moderator]
+    id5[Auto-add<br/>Moderator]
     id6a[(Save)]
     id6([End])
 
@@ -33,7 +33,7 @@ flowchart LR
  flowchart LR
     A([Open 'Settings'])
     B[Click 'Generate Link']
-    C[Create Link]
+    C[Generate]
     D([Done])
 
     A --> B
