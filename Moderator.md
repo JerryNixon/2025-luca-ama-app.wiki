@@ -84,10 +84,12 @@ flowchart LR
 ---
 title: Delete an event
 ---
- flowchart LR
+flowchart LR
     A([Click 'Delete'])
-    B{"Sure?"}
-    D[(Delete)]
+    subgraph Sure [ ]
+        B{"Sure?"}
+        D[(Delete)]
+    end
     E([End])
 
     A --> B
