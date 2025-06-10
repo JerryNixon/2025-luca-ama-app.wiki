@@ -14,8 +14,10 @@ title: Create an event
 ---
 flowchart LR
     id1([Click 'New'])
-    id3[Edit]
-    id4{Valid?}
+    subgraph workflow [ ]
+        id3[Edit]
+        id4{Valid?}
+    end
     subgraph moderation [ ]
         id6a[(Save)]
         id5[Auto-add<br/>Moderator]
