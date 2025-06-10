@@ -64,16 +64,14 @@ flowchart LR
    - I am prompted "are you sure?"
 ```mermaid
  flowchart LR
-    A([Click 'Delete Event'])
+    A([Click 'Delete'])
     B{"Sure?"}
-    C[Confirm]
     D[(Remove Event)]
     E([End])
     F[Cancel]
 
     A --> B
-    B -- Yes --> C
-    C --> D
+    B -- Yes --> D
     D --> E
     B -- No --> F
     F --> E 
@@ -86,21 +84,14 @@ flowchart LR
 ```mermaid
 
 flowchart LR
-    A([Question Filter Panel])
-    B{Filter by}
-    C[Keyword]
-    D[Author]
-    E[Answered Status]
-    G([Done])
+    A([Type in 'Filter'])
+    B[Select `Keyword`, `Author`,<br/>and/or `Answered Status`]
+    C[Filter]
+    D([Done])
 
     A --> B
     B --> C
-    B --> D
-    B --> E
-    C --> G
-    D --> G
-    E --> G
-    
+    C --> D
    
 ```
  - As a [moderator] I want to [sort questions by stars, votes, or author] in the question list so that [I can prioritize what to review].
