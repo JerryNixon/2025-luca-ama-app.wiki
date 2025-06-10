@@ -61,10 +61,12 @@ flowchart LR
 ---
 title: Edit an Event
 ---
- flowchart LR
+flowchart LR
     A([Click 'Edit'])
-    B[Edit]
-    C{Valid?}
+    subgraph group1 [ ]
+        B[Edit]
+        C{Valid?}
+    end
     D[(Save)]
     E([End])
     
