@@ -13,13 +13,15 @@ flowchart LR
     id1([Click 'New'])
     id3[Edit]
     id4{Valid?}
-    id5[(Save)]
+    id5[Auto-add Moderator]
+    id6a[(Save)]
     id6([End])
 
     id1 --> id3
     id3 --> id4
     id4 -- Yes --> id5
-    id5 --> id6
+    id5 --> id6a
+    id6a --> id6
     id4 -- No --> id3
 ```
 
@@ -29,15 +31,14 @@ flowchart LR
 ```mermaid
 
  flowchart LR
-    A([Open Event Access Settings])
-    B[Generate Join Link]
-    C[Moderator Auto-Added to Event]
+    A([Open 'Settings'])
+    B[Click 'Generate Link']
+    C[Create Link]
     D([Done])
 
     A --> B
-    A --> C
-    B --> D
-    C --> D 
+    B --> C
+    C --> D
 ```
  - As a [moderator] I want to [edit an event] so that [I can update event details if plans change]
    - I can edit: name, open date, close date.
@@ -46,8 +47,8 @@ flowchart LR
    - Validation: close date must be after open date
 ```mermaid
  flowchart LR
-    A([Click 'Edit Event'])
-    B[Edit Name, Open/Close Date]
+    A([Click 'Edit'])
+    B[Edit]
     C{Valid?}
     D[(Save)]
     E([End])
