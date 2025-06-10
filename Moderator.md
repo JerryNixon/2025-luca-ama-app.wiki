@@ -9,36 +9,46 @@
    - Validation: close date must be after open date
 
 ```mermaid
+---
+title: Create an event
+---
 flowchart LR
     id1([Click 'New'])
     id3[Edit]
     id4{Valid?}
-    id5[Auto-add<br/>Moderator]
-    id6a[(Save)]
+    subgraph moderation [ ]
+        id6a[(Save)]
+        id5[Auto-add<br/>Moderator]
+    end
     id6([End])
 
     id1 --> id3
-    id3 --> id4
-    id4 -- Yes --> id5
-    id5 --> id6a
-    id6a --> id6
+    id3 -- Save --> id4
+    id4 -- Yes --> id6a
+    id6a --> id5
+    id5 --> id6
     id4 -- No --> id3
+    id3 -- Cancel --> id6
 ```
 
  - As a [moderator] I want to [grant access to the event] so that [the right participants can join the AMA]
    - I can generate a link that people can use to join the AMA
    - I am automatically added to the event
 ```mermaid
+---
+title: Generate Share Link
+---
+flowchart LR
+    A([Open 'Generate'])
+    subgraph stepgroup [ ]
+      C[Generate]
+      D[Copy to<br/>Clipboard]
+    end
+    E([Done])
 
- flowchart LR
-    A([Open 'Settings'])
-    B[Click 'Generate Link']
-    C[Generate]
-    D([Done])
-
-    A --> B
-    B --> C
-    C --> D
+    A --> C
+    C --> D
+    D --> E
 ```
  - As a [moderator] I want to [edit an event] so that [I can update event details if plans change]
    - I can edit: name, open date, close date.
@@ -46,6 +56,9 @@ flowchart LR
    - Validation: open date is optional
    - Validation: close date must be after open date
 ```mermaid
+---
+title: Edit an Event
+---
  flowchart LR
     A([Click 'Edit'])
     B[Edit]
@@ -54,27 +67,29 @@ flowchart LR
     E([End])
     
     A --> B
-    B --> C
+    B -- Save --> C
     C -- Yes --> D
     D --> E
     C -- No --> B 
+    B -- Cancel --> E
 ```
  - As a [moderator] I want to [delete the event] so that [I can remove events that are no longer needed]
    - removed from the database
    - I am prompted "are you sure?"
 ```mermaid
+---
+title: Delete an event
+---
  flowchart LR
     A([Click 'Delete'])
     B{"Sure?"}
-    D[(Remove Event)]
+    D[(Delete)]
     E([End])
-    F[Cancel]
 
     A --> B
     B -- Yes --> D
     D --> E
-    B -- No --> F
-    F --> E 
+    B -- No --> E
 ```
  - As a [moderator] I want to [filter questions] so that [I can quickly find relevant or high-priority questions]
    - I want to be able to filter by keywords
@@ -82,22 +97,26 @@ flowchart LR
    - I want to be able to sort by votes
    - I want to be able to filter by answered
 ```mermaid
-
+---
+title: Filter Question List
+---
 flowchart LR
-    A([Type in 'Filter'])
-    B[Select Keyword, Author,<br/>or Answered Status]
-    C[Apply Filter]
-    D([Done])
+    A([Type in 'Filter'])
+    B[Keyword<br/>Author<br/>Answered status]
+    C[Apply]
+    D([Done])
 
-    A --> B
-    B --> C
-    C --> D
-   
+    A -- Choose --> B
+    B --> C
+    C --> D
 ```
  - As a [moderator] I want to [sort questions by stars, votes, or author] in the question list so that [I can prioritize what to review].
    - Sort options must be one of: [Stars, Votes, Author]
    - Sorting must update the list immediately
 ```mermaid
+---
+title: Sort Question List
+---
  flowchart LR
     A([Open Sort Menu])
     B{Sort by}
@@ -118,21 +137,25 @@ flowchart LR
    - Question marked answered can be unmarked
    - If question is answered I want it to go to a tab while staying in the main one
 
-
 ```mermaid
- flowchart LR
-    A([Question List])
-    B[Select Question]
-    C[Mark as Answered]
-    D{Is the question on stage?}
-    G[Remove from stage]
-    E[Move Question to Answered Tab]
-    F([Done])
+---
+title: Mark Question Answered
+---
+flowchart LR
+    A([Open List])
+    B[Click 'Answered']
+    C{Staged?}
+    subgraph S [ ]
+        D[Unstage]
+        E[(Update)]
+    end
+    F([Done])
 
-    A --> B --> C --> D
-    D -- Yes --> G --> E --> F
-    D -- No --> E --> F 
-
+    A --> B --> C
+    C -- Yes --> D
+    D --> E
+    C -- No --> E
+    E --> F
 ```
  - As a [moderator] I want to [add a presenters note to a question] so that [I have context or guidance when answering]
    - I want it obvious in the UI
