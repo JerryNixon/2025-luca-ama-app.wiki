@@ -22,9 +22,13 @@
 ```mermaid
  flowchart LR
     start([Main Page])
+    subgraph Open [ ]
     open[Open Event]
     list[[Question List]]
+    end
+    subgraph workflow [ ]
     mark[Show Answered/Starred Tags]
+    end
     stop([Stop])
 
     start --> open --> list --> mark --> stop 
@@ -37,8 +41,10 @@
  flowchart LR
     start([Main Page])
     open[Open Event]
+    subgraph List [ ]
     list[[Question List]]
     note[Show Moderator Notes]
+    end
     stop([Stop])
 
     start --> open --> list --> note --> stop 
@@ -49,11 +55,17 @@
 ```mermaid
 flowchart LR
     A([Question List])
+    subgraph answ [ ]
     B[Select Question]
     C[Mark as Answered]
-    D{Is the question on stage?}
+    end
+    subgraph stage [ ]
+    D{Question on stage?}
     G[Remove from stage]
-    E[Move Question to Answered Tab]
+    end
+    subgraph tab [ ]
+    E[To Answered Tab]
+    end
     F([Done])
 
     A --> B --> C --> D
@@ -70,9 +82,11 @@ flowchart LR
 flowchart LR
     A([Question Filter Panel])
     B{Filter by}
+    subgraph filt [ ]
     C[Keyword]
     D[Author]
     E[Answered Status]
+    end
     G([Done])
 
     A --> B
@@ -92,10 +106,12 @@ flowchart LR
  flowchart LR
     A([Open Sort Menu])
     B{Sort by}
+    subgraph sot [ ]
     C[Stars]
     D[Votes]
     E[Author]
     F[Apply Sort]
+    end
     G([Done])
 
     A --> B
@@ -111,10 +127,12 @@ flowchart LR
 
  flowchart LR
     A([Question List])
+    subgraph select [ ]
     B[Select Question]
     C[Add Note]
     D[Enter Note Text]
     E[(Save Note)]
+    end
     F[Visible Presenter Only]
     G([Done])
 
