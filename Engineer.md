@@ -8,8 +8,10 @@
  flowchart LR
     start([Start])
     auth[Enforce AuthN/AuthZ]
+    subgraph log [ ]
     access[[Log Access Events]]
     audit[Audit Logs]
+    end
     stop([Stop])
 
     start --> auth --> access --> audit --> stop 
@@ -21,9 +23,13 @@
  flowchart LR
     start([Start])
     monitor[Monitor Metrics]
+    subgraph Met [ ]
     alert[Set Threshold Alerts]
+    end
     logs[[Access Logs]]
+    subgraph deb [ ]
     debug[Debug Issues]
+    end
     stop([Stop])
 
     start --> monitor --> alert --> logs --> debug --> stop 
@@ -34,11 +40,15 @@
 ```mermaid
  flowchart LR
     start([Start])
+    subgraph Pull [ ]
     pr[Open Pull Request]
     test[[Run Unit Tests]]
+    end
+    subgraph Cov [ ]
     check{Coverage ≥ 90%?}
     pass[Pass Check]
     fail[Fail Check]
+    end
     stop([Stop])
 
     start --> pr --> test --> check
@@ -51,13 +61,17 @@
 ```mermaid
  flowchart LR
     start([Start])
+    subgraph req [ ]
     pr[Open Pull Request]
     run[[Run Integration Tests]]
     simulate[Simulate User Actions]
     trace[Trace Errors & Performance]
+    end
+    subgraph Pass [ ]
     result{Tests Pass?}
     pass[Pass Check]
     fail[Fail Check]
+    end
     stop([Stop])
 
     start --> pr --> run --> simulate --> trace --> result
@@ -70,11 +84,15 @@
 ```mermaid
  flowchart LR
     start([Start])
+    subgraph work [ ]
     actions[Track Key Actions]
     capture[[Capture Logs & Metrics]]
     store[(Store Telemetry)]
+    end
+    subgraph Logs [ ]
     access[Access Logs]
     debug[Debug Issues]
+    end
     stop([Stop])
 
     start --> actions --> capture --> store --> access --> debug --> stop 
@@ -85,11 +103,15 @@
 ```mermaid
  flowchart LR
     start([Start])
+    subgraph style [ ]
     pr[Open Pull Request]
     lint[[Run Style Check]]
+    end
+    subgraph workflow [ ]
     valid{Style Passes?}
     pass[Pass Check]
     fail[Fail Check]
+    end
     stop([Stop])
 
     start --> pr --> lint --> valid
