@@ -18,7 +18,7 @@
 ```
 - As an [engineer] I want to [monitor system performance] so that [I can detect and resolve issues]
    - I can set up alerts for performance thresholds
-   - I can access logs for debugging
+   - I can access logs for debugging.
 ```mermaid
  flowchart LR
     start([Start])
