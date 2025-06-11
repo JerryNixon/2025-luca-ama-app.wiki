@@ -10,10 +10,19 @@
    - I can see the list of moderators and participants
 ```mermaid
  flowchart LR
-    A([Main Page]) --> B[Open Event]
-    B --> C[Show Name]
-    B --> D[Show Dates]
-    C --> E[[Question List]]
+    A([Main Page])
+    subgraph ev [ ]
+    B[Open Event]
+    C[Show Name]
+    D[Show Dates]
+    end
+    E[[Question List]]
+    
+    
+    A --> B
+    B --> C
+    B --> D
+    C --> E
     D --> E
  ```
  - As a [presenter] I want to [see the list of submitted questions] so that [I can help the [moderator]]
