@@ -118,31 +118,6 @@ flowchart LR
     B --> C
     C --> D
 ```
- - As a [moderator] I want to [sort questions by stars, votes, or author] in the question list so that [I can prioritize what to review].
-   - Sort options must be one of: [Stars, Votes, Author]
-   - Sorting must update the list immediately
-```mermaid
----
-title: Sort Question List
----
- flowchart LR
-    A([Open Sort Menu])
-    B{Sort by}
-    subgraph sort [ ]
-    C[Stars]
-    D[Votes]
-    E[Author]
-    F[Apply Sort]
-    end
-    G([Done])
-
-    A --> B
-    B --> C --> F
-    B --> D --> F
-    B --> E --> F
-    F --> G 
-```
-
  - As a [moderator] I want to [mark a question as answered] in the question list so that [It goes to the question answered tabs]
    - Question marked answered can be unmarked
    - If question is answered I want it to go to a tab while staying in the main one
