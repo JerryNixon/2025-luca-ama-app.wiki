@@ -9,6 +9,9 @@
    - I can see the event name, open date, and close date
    - I can see the list of moderators and participants
 ```mermaid
+---
+title: Create an event
+---
  flowchart LR
     A([Main Page])
     subgraph ev [ ]
@@ -25,10 +28,13 @@
     C --> E
     D --> E
  ```
- - As a [presenter] I want to [see the list of submitted questions] so that [I can help the [moderator]]
+ - As a [presenter] I want to [see the list of submitted questions] so that [I can prepare answers]
    - I can view all submitted questions
    - I can see which questions are marked as answered, stared
 ```mermaid
+---
+title: Question List
+---
  flowchart LR
     start([Main Page])
     subgraph Open [ ]
@@ -42,8 +48,8 @@
 
     start --> open --> list --> mark --> stop 
 ```
- - As a [presenter] I want to [see presenter notes on questions] so that [I can understand moderator guidance or context]
-   - I can view notes added by [moderators]
+ - As a [presenter] I want to [see presenter notes on questions] so that [I can prepare answers]
+   - I can view notes added by [moderators/me]
    - Notes are only visible to presenters and moderators
    - Notes are clearly distinguished from public content
 ```mermaid
@@ -60,8 +66,11 @@
 ```
  - As a [presenter] I want to [mark a question as answered] so that [I can help manage the flow of the session]
    - I can mark or unmark a question as answered
-   - If question is answered I want it to go to a tab while staying in the main one
+   - If question is answered I want it to go to the answered tab while staying in the main one
 ```mermaid
+---
+title: Marked as answered
+---
 flowchart LR
     A([Question List])
     subgraph answ [ ]
@@ -87,7 +96,9 @@ flowchart LR
    - I can filter by keyword, vote count, or answered status
    - I can search by keyword or author
 ```mermaid
-
+---
+title: Filter
+---
 flowchart LR
     A([Question Filter Panel])
     B{Filter by}
@@ -108,51 +119,7 @@ flowchart LR
     
    
 ```
- - As a [Presenter] I want to [sort questions by stars, votes, or author] in the question list so that [I can recommend next question].
-   - Sort options must be one of: [Stars, Votes, Author]
-   - Sorting must update the list immediately
-```mermaid
- flowchart LR
-    A([Open Sort Menu])
-    B{Sort by}
-    subgraph sot [ ]
-    C[Stars]
-    D[Votes]
-    E[Author]
-    F[Apply Sort]
-    end
-    G([Done])
-
-    A --> B
-    B --> C --> F
-    B --> D --> F
-    B --> E --> F
-    F --> G 
-```
- - As a [presenter] I want to [add private notes to myself] so that [I can keep track of talking points or reminders]
-   - Notes are only visible to me
-   - Notes are attached to specific questions
-```mermaid
-
- flowchart LR
-    A([Question List])
-    subgraph select [ ]
-    B[Select Question]
-    C[Add Note]
-    D[Enter Note Text]
-    E[(Save Note)]
-    end
-    F[Visible Presenter Only]
-    G([Done])
-
-    A --> B --> C --> D --> E --> F --> G
-
-```
 
 ### Flowcharts
  - [Login](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#login)
  - [Event Dashboard](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#event-dashboard)
- - [Group/Filer Questions](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#question-filtering-and-group)
- - [Real time update](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#real-time-updates)
-
-
