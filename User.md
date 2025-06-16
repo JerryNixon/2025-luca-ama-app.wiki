@@ -12,8 +12,10 @@ title: Join Event
 ---
  flowchart LR
     id1([Receive Link])
+    subgraph 1 [ ]
     id2{Microsoft Tenant?}
     id3([Access Event])
+    end
     id4([End])
     id5([Show Error])
 
@@ -33,7 +35,7 @@ flowchart LR
     id1([Enter Credentials])
     id2{Valid Credentials?}
     id3([Authenticated])
-    id4([Show Error])
+    id4([Show Error])
     id5([End])
 
     id1 --> id2
@@ -70,8 +72,10 @@ title: Question List
  flowchart LR
     start([Start])
     display[Questions List]
+    subgraph 3 [ ]
     showAsker[Name or Anonymous]
     showAnswered[[Answered Status]]
+    end
     stop([Stop])
 
     start -->  display
@@ -87,8 +91,10 @@ title: Answered Question
  flowchart LR
     start([Start])
     load[Question List]
+    subgraph tts [ ];
     mark[Answered Tag]
     tab[Show in Answered Tab]
+    end
     stop([Stop])
 
     start --> load --> mark --> tab --> stop 
@@ -104,13 +110,17 @@ title: Upvote
  flowchart LR
     start([Start])
     view[Question List]
+    subgraph 5 [ ]
     checkOwner{My question?}
     errorSelf[Error]
+    end
+    subgraph 6 [ ]
     checkVote{Already upvoted?}
     voteChoice{Change}
     removeVote[Remove Upvote]
     addVote[Add Upvote]
     saveDb[(Save)]
+    end
     stop([Stop])
 
     start --> view --> checkOwner
@@ -129,9 +139,11 @@ title: Search Questions
 ---
  flowchart LR
     start([Start])
+    subgraph 7
     input[Keyword]
     search[[Search]]
     show[Results]
+    end
     stop([Stop])
 
     start --> input --> search --> show --> stop 
@@ -145,9 +157,11 @@ title: Grouped Questions
 flowchart LR
     start([Start])
     list[Question List]
+    subgraph 8 [ ]
     parent[Parent Question with +]
     toggle{Toggle Clicked?}
     expand[Show Grouped Questions]
+    end
     stop([Stop])
 
     start --> list --> parent --> toggle
@@ -164,11 +178,13 @@ title: Submit Question
  flowchart LR
     start([Start])
     open[Open Event]
+    subgraph 9 [ ];
     write[Write Question]
     anon{Anonymous?}
     markAnon[Mark as Anonymous]
     submit[Submit]
     save[(Save)]
+    end
     stop([Stop])
 
     start --> open --> write --> anon
@@ -185,10 +201,12 @@ title: Edit Question
  flowchart LR
     start([Start])
     view[View My Question]
+    subgraph 10 [ ]
     checkAnswered{Answered?}
     error[Error: Locked]
     edit[Edit Question]
     save[(Save)]
+    end
     stop([Stop])
 
     start --> view --> checkAnswered
@@ -204,30 +222,17 @@ title: Delete Question
  flowchart LR
     start([Start])
     view[View My Question]
+    subgraph 11 [ ];
     checkAnswered{Answered?}
     error[Error: Locked]
     delete[Delete Question]
     save[(Save)]
+    end
     stop([Stop])
 
     start --> view --> checkAnswered
     checkAnswered -- Yes --> error --> stop
     checkAnswered -- No --> delete --> save --> stop 
-```
- - As a [user] I want to [receive updates during the event] so that [I stay informed]
-   - I get notified when my question is answered
-```mermaid
- flowchart LR
-    start([Start])
-    ask[Submit Question]
-    wait[Wait for Answer]
-    answered{Answered?}
-    notify[Notify User]
-    stop([Stop])
-
-    start --> ask --> wait --> answered
-    answered -- Yes --> notify --> stop
-    answered -- No --> wait 
 ```
  - As a [user] I want to [see the current question being discussed] so that [I can follow the live conversation]
    - The staged question appears in a “stage” section
@@ -235,8 +240,10 @@ title: Delete Question
  flowchart LR
     start([Start])
     list[Question List]
+    subgraph 12 [ ];
     stage[Show Staged Question]
     nowPlaying[[Now Playing Section]]
+    end
     stop([Stop])
 
     start --> list --> stage --> nowPlaying --> stop 
