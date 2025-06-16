@@ -7,7 +7,9 @@
    - I can access the event via a shared link
    - Validation: I must be part of the Microsoft tenant to access
 ```mermaid
-
+---
+title: Join Event
+---
  flowchart LR
     id1([Receive Link])
     id2{Microsoft Tenant?}
@@ -24,7 +26,9 @@
  - As a [user] I want to [log in] so I can [be authenticated]
    - I can enter my credentials and be authenticated 
 ```mermaid
-
+---
+title: Log In
+---
 flowchart LR
     id1([Enter Credentials])
     id2{Valid Credentials?}
@@ -43,6 +47,9 @@ I can see the event name
    - I can see the event name
    - I can see the open and close dates
 ```mermaid
+---
+title: Event Details
+---
  flowchart LR
     A([Main Page]) --> B[Open Event]
     B --> C[Show Name]
@@ -57,6 +64,9 @@ I can see the event name
    - I can see who asked the question (or if it is anonymous)
    - I can see which questions are marked as answered by the [moderator]
 ```mermaid
+---
+title: Question List
+---
  flowchart LR
     start([Start])
     display[Questions List]
@@ -71,6 +81,9 @@ I can see the event name
    - Answered questions are clearly marked
    - Answered questions appear in a separate tab
 ```mermaid
+---
+title: Answered Question
+---
  flowchart LR
     start([Start])
     load[Question List]
@@ -85,6 +98,9 @@ I can see the event name
    - I can remove my upvote
    - I cannot upvote my own question
 ```mermaid
+---
+title: Upvote
+---
  flowchart LR
     start([Start])
     view[Question List]
@@ -108,6 +124,9 @@ I can see the event name
  - As a [user] I want to [search for questions] so that [I can avoid duplicates]
    - I can search by keyword
 ```mermaid
+---
+title: Search Questions
+---
  flowchart LR
     start([Start])
     input[Keyword]
@@ -120,7 +139,9 @@ I can see the event name
  - As a [user] I want to [see related questions grouped] so that [I can explore similar topics]
    - Grouped questions are expandable under a parent
 ```mermaid
-
+---
+title: Grouped Questions
+---
 flowchart LR
     start([Start])
     list[Question List]
@@ -137,6 +158,9 @@ flowchart LR
    - I can write and submit a question
    - I can choose to be anonymous
 ```mermaid
+---
+title: Submit Question
+---
  flowchart LR
     start([Start])
     open[Open Event]
@@ -155,6 +179,9 @@ flowchart LR
  - As a [user] I want to [edit] so that [I can correct mistakes]
    - I can edit my question before it is answered by the [moderator]
 ```mermaid
+---
+title: Edit Question
+---
  flowchart LR
     start([Start])
     view[View My Question]
@@ -171,6 +198,9 @@ flowchart LR
  - As a [user] I want to [delete my question] so that [I can remove the question from the question list]
    - I can delete my question before it is answered
 ```mermaid
+---
+title: Delete Question
+---
  flowchart LR
     start([Start])
     view[View My Question]
@@ -199,44 +229,8 @@ flowchart LR
     answered -- Yes --> notify --> stop
     answered -- No --> wait 
 ```
-
- - As a [user] I want to [see starred questions] so that [I can focus on important topics]
-   - Starred questions have an apparent star
-   - I can filter or view only starred questions
-```mermaid
- flowchart LR
-    start([Start])
-    list[Question List]
-    mark[Show Star Icon]
-    filter[[Filter by Starred]]
-    stop([Stop])
-
-    start --> list --> mark --> filter --> stop 
-```
- - Filter;
-
-```mermaid
-
-flowchart LR
-    A([Question Filter Panel])
-    B{Filter by}
-    C[Keyword]
-    D[Author]
-    E[Answered Status]
-    G([Done])
-
-    A --> B
-    B --> C
-    B --> D
-    B --> E
-    C --> G
-    D --> G
-    E --> G
-    
-```
-
  - As a [user] I want to [see the current question being discussed] so that [I can follow the live conversation]
-   - The staged question appears in a “Now Playing” section
+   - The staged question appears in a “stage” section
 ```mermaid
  flowchart LR
     start([Start])
@@ -247,7 +241,6 @@ flowchart LR
 
     start --> list --> stage --> nowPlaying --> stop 
 ```
-
 
 ### Workflow
  - [Log in](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90User#login) 
