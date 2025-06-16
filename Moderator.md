@@ -223,7 +223,9 @@ flowchart LR
    - Parent question must display a [+] toggle
    - Clicking [+] reveals grouped questions
 ```mermaid
-
+---
+title: Group Questions
+---
  flowchart LR
     A([Question List])
     B[Parent Question]
