@@ -119,7 +119,84 @@ flowchart LR
     
    
 ```
+ - As a [moderator] I want to [add a star to a question] in the question list so that [I can highlight it as important]
+   - Star toggle must reflect immediately
+   - Starred questions appear in the "Stars Only" tab
+```mermaid
+---
+title: Star Question
+---
+ flowchart LR
+    A([Question List])
+    B[Select a Question]
+    subgraph Star [ ]
+    C[Add Star]
+    D[Question is Starred]
+    E[(Save)]
+    end
+    F([Done])
+    A --> B --> C --> D --> E --> F
+```
+ - As a [moderator] I want to [remove a star from a question] in the question list so that [it is no longer marked as important]
+   - Star toggle must reflect immediately
+   - Question is removed from the "Stars Only" tab
+```mermaid
+---
+title: Remove star
+---
+ flowchart LR
+    A([Question List])
+    B[Select a Starred Question]
+    subgraph removed
+    C[Remove Star]
+    D[Question is Unstarred]
+    E[(Save)]
+    end
+    F([Done])
 
+    A --> B --> C --> D --> E --> F
+```
+ - As a [moderator] I want to [stage a question] in the question list so that [it appears in the “Now Playing” section]
+   - Only one question can be staged at a time
+   - Staged question must appear in the "Now Playing" tab
+```mermaid
+---
+title: Stage Question
+---
+flowchart LR
+    A([Question List])
+    B[Select Question]
+    subgraph Stage [ ]
+    C[Click Stage]
+    D[Replace Staged Question]
+    end
+    E[Appears in Now Playing]
+    F([Done])
+
+    A --> B --> C --> D --> E --> F 
+```
+ - As a [moderator] I want to [view grouped questions under a parent question] in the question list so that [I can manage them more easily].
+   - Parent question must display a [+] toggle
+   - Clicking [+] reveals grouped questions
+```mermaid
+---
+title: Grouped Questions
+---
+ flowchart LR
+    A([Question List])
+    B[Parent Question]
+    subgraph Toggle [ ]
+    C{Is + Toggle Visible?}
+    D[Click +]
+    end
+    E[Reveal Grouped Questions]
+    F([Done])
+    
+
+    A --> B --> C
+    C -- Yes --> D --> E --> F
+    C -- No --> F 
+```
 ### Flowcharts
  - [Login](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#login)
  - [Event Dashboard](https://github.com/JerryNixon/2025-luca-ama-app/wiki/Workflow%E2%80%90Presenter#event-dashboard)
