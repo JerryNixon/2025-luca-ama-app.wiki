@@ -1,5 +1,121 @@
-### User ERD diagram
+## User ERD diagram
+
 ```mermaid
+---
+title: authentication & Event Access
+---
+ erDiagram
+    USER ||--o{ EVENTPARTICIPATION : joins
+    EVENT ||--o{ EVENTPARTICIPATION : has
+    EVENT ||--o{ SHARELINK : has
+
+    USER {
+        int id PK
+        string name
+        string email
+        boolean is_microsoft_user
+    }
+
+    EVENT {
+        int id PK
+        string name
+        date open_date
+        date close_date
+    }
+
+    SHARELINK {
+        int id PK
+        int event_id FK
+        string url
+    }
+
+    EVENTPARTICIPATION {
+        int id PK
+        int user_id FK
+        int event_id FK
+        datetime joined_at
+    } 
+```
+
+```mermaid
+
+
+---
+title: Question Submission & Interaction
+---
+ erDiagram
+    USER ||--o{ QUESTION : submits
+    QUESTION ||--o{ UPVOTE : has
+
+    USER {
+        int id PK
+        string name
+        string email
+    }
+
+    QUESTION {
+        int id PK
+        int event_id FK
+        int user_id FK
+        string content
+        boolean is_anonymous
+        boolean is_answered
+        boolean is_starred
+        boolean is_grouped
+        int parent_question_id FK
+        datetime created_at
+    }
+
+    UPVOTE {
+        int id PK
+        int user_id FK
+        int question_id FK
+        datetime voted_at
+    } 
+```
+
+
+```mermaid
+---
+title: Question Viewing & Filtering
+---
+ erDiagram
+    EVENT ||--o{ QUESTION : includes
+    QUESTION ||--o{ QUESTION : groups
+    EVENT ||--|| STAGEDQUESTION : has
+    STAGEDQUESTION ||--|| QUESTION : stages
+
+    EVENT {
+        int id PK
+        string name
+    }
+
+    QUESTION {
+        int id PK
+        int event_id FK
+        string content
+        string author_display
+        boolean is_answered
+        boolean is_starred
+        boolean is_grouped
+        int parent_question_id FK
+    }
+
+    STAGEDQUESTION {
+        int id PK
+        int event_id FK
+        int question_id FK
+        datetime staged_at
+    } 
+```
+
+
+```mermaid
+
+---
+title: Overall View
+---
+
 erDiagram
     USER {
         int id PK
@@ -32,7 +148,7 @@ erDiagram
     QUESTION ||--o{ VOTE : "receives"
     USER ||--o{ VOTE : "casts"
 ```
-### Moderator ERD Diagram
+## Moderator ERD Diagram
 
 ```mermaid
 ---
@@ -65,6 +181,8 @@ title: Event management
 
 
 ```mermaid
+
+
 ---
 title: Question management
 ---
@@ -107,6 +225,8 @@ title: Question management
 
 
 ```mermaid
+
+
 ---
 title: Event management
 ---
@@ -135,7 +255,7 @@ title: Event management
         datetime staged_at
     } 
 ```
-### Presenter ERD Diagram
+## Presenter ERD Diagram
 ```mermaid
 erDiagram
     EVENT {
