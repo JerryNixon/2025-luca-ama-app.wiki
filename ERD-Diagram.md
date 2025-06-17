@@ -68,7 +68,9 @@ erDiagram
     QUESTION    ||--o{ QUESTION_TAG   : "tagged via"
     TAG         ||--o{ QUESTION_TAG   : "used in"
 ```
-# llaa
+---
+title: Event creationg
+---
 ```mermaid
 erDiagram
     USER {
@@ -93,6 +95,37 @@ erDiagram
     USER       ||--o{ EVENT_USER : "added to"
     EVENT      ||--o{ EVENT_USER : "has participants"
 ```
+ ---
+ title: Questions and filtering
+ ---
+```mermaid
+
+erDiagram
+    USER {
+        int id PK           "User ID"
+        string name         "Author name"
+        string email        "Author email"
+    }
+    QUESTION {
+        int id PK           "Question ID"
+        int event_id FK     "Event reference"
+        int user_id FK      "Who asked"
+        text text           "Question text"
+        datetime created_at "When asked"
+        boolean answered    "Marked answered"
+    }
+    VOTE {
+        int id PK           "Vote ID"
+        int question_id FK  "Which question"
+        int user_id FK      "Who voted"
+        datetime created_at "When voted"
+    }
+
+    USER     ||--o{ QUESTION : "submits"
+    QUESTION ||--o{ VOTE     : "receives"
+    USER     ||--o{ VOTE     : "casts"
+```
+
 ### Presenter ERD Diagram
 ```mermaid
 erDiagram
