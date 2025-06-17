@@ -148,7 +148,7 @@ erDiagram
     QUESTION ||--o{ VOTE : "receives"
     USER ||--o{ VOTE : "casts"
 ```
-## Moderator ERD Diagram
+## Moderator/Presenter ERD Diagram
 
 ```mermaid
 ---
@@ -254,30 +254,4 @@ title: Event management
         int question_id FK
         datetime staged_at
     } 
-```
-## Presenter ERD Diagram
-```mermaid
-erDiagram
-    EVENT {
-        int id PK
-        string name
-        datetime start_time
-        datetime end_time
-        string presenter_link
-    }
-    QUESTION {
-        int id PK
-        int event_id FK
-        text text
-        datetime created_at
-        boolean answered
-    }
-    VOTE {
-        int id PK
-        int question_id FK
-        datetime created_at
-    }
-
-    EVENT    ||--o{ QUESTION : "contains"
-    QUESTION ||--o{ VOTE     : "receives"
 ```
