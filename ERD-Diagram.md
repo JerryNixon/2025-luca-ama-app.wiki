@@ -34,96 +34,29 @@ erDiagram
 ```
 ### Moderator ERD Diagram
 ```mermaid
-erDiagram
-    USER {
+ erDiagram
+    MODERATOR ||--o{ EVENT : creates
+    EVENT ||--o{ SHARELINK : has
+
+    MODERATOR {
         int id PK
         string name
-        string role
+        string email
     }
+
     EVENT {
         int id PK
         string name
-        datetime start_time
-        datetime end_time
+        date open_date
+        date close_date
+        int moderator_id FK
     }
-    QUESTION {
+
+    SHARELINK {
         int id PK
         int event_id FK
-        int user_id FK
-        boolean answered
-        boolean hidden
-        text moderator_note
-    }
-    TAG {
-        int id PK
-        string name
-    }
-    QUESTION_TAG {
-        int question_id FK
-        int tag_id FK
-    }
-
-    EVENT       ||--o{ QUESTION       : "contains"
-    USER        ||--o{ QUESTION       : "asks"
-    QUESTION    ||--o{ QUESTION_TAG   : "tagged via"
-    TAG         ||--o{ QUESTION_TAG   : "used in"
-```
----
-title: Event creationg
----
-```mermaid
-erDiagram
-    USER {
-        int id PK           "User ID"
-        string name         "Moderator’s name"
-        string email        "Moderator’s email"
-        string role         "e.g. 'moderator'"
-    }
-    EVENT {
-        int id PK           "Event ID"
-        string name         "Event name (required, ≤100 chars)"
-        date open_date      "Optional"
-        date close_date     "Must be after open_date"
-        string share_link   "Auto-generated access URL"
-    }
-    EVENT_USER {
-        int event_id FK     "Which event"
-        int user_id FK      "Which user"
-        datetime added_at   "When they were added"
-    }
-
-    USER       ||--o{ EVENT_USER : "added to"
-    EVENT      ||--o{ EVENT_USER : "has participants"
-```
- ---
- title: Questions and filtering
- ---
-```mermaid
-
-erDiagram
-    USER {
-        int id PK           "User ID"
-        string name         "Author name"
-        string email        "Author email"
-    }
-    QUESTION {
-        int id PK           "Question ID"
-        int event_id FK     "Event reference"
-        int user_id FK      "Who asked"
-        text text           "Question text"
-        datetime created_at "When asked"
-        boolean answered    "Marked answered"
-    }
-    VOTE {
-        int id PK           "Vote ID"
-        int question_id FK  "Which question"
-        int user_id FK      "Who voted"
-        datetime created_at "When voted"
-    }
-
-    USER     ||--o{ QUESTION : "submits"
-    QUESTION ||--o{ VOTE     : "receives"
-    USER     ||--o{ VOTE     : "casts"
+        string url
+    } 
 ```
 
 ### Presenter ERD Diagram
