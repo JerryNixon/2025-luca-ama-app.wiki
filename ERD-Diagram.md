@@ -68,6 +68,31 @@ erDiagram
     QUESTION    ||--o{ QUESTION_TAG   : "tagged via"
     TAG         ||--o{ QUESTION_TAG   : "used in"
 ```
+# llaa
+```mermaid
+erDiagram
+    USER {
+        int id PK           "User ID"
+        string name         "Moderator’s name"
+        string email        "Moderator’s email"
+        string role         "e.g. 'moderator'"
+    }
+    EVENT {
+        int id PK           "Event ID"
+        string name         "Event name (required, ≤100 chars)"
+        date open_date      "Optional"
+        date close_date     "Must be after open_date"
+        string share_link   "Auto-generated access URL"
+    }
+    EVENT_USER {
+        int event_id FK     "Which event"
+        int user_id FK      "Which user"
+        datetime added_at   "When they were added"
+    }
+
+    USER       ||--o{ EVENT_USER : "added to"
+    EVENT      ||--o{ EVENT_USER : "has participants"
+```
 ### Presenter ERD Diagram
 ```mermaid
 erDiagram
