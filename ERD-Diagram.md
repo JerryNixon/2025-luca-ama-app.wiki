@@ -18,6 +18,7 @@ erDiagram
         int user_id FK
         text text
         datetime created_at
+        boolean is_anonymous "Hide author info when true"
     }
     VOTE {
         int id PK
@@ -30,5 +31,4 @@ erDiagram
     EVENT ||--o{ QUESTION : "contains"
     QUESTION ||--o{ VOTE : "receives"
     USER ||--o{ VOTE : "casts"
-
 ```
