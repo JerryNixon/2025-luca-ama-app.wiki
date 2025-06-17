@@ -33,7 +33,11 @@ erDiagram
     USER ||--o{ VOTE : "casts"
 ```
 ### Moderator ERD Diagram
+
 ```mermaid
+---
+title: Event management
+---
  erDiagram
     MODERATOR ||--o{ EVENT : creates
     EVENT ||--o{ SHARELINK : has
@@ -59,6 +63,78 @@ erDiagram
     } 
 ```
 
+
+```mermaid
+---
+title: Question management
+---
+ erDiagram
+    EVENT ||--o{ QUESTION : includes
+    QUESTION ||--o{ STAR : has
+    QUESTION ||--o{ ANSWER : has
+    QUESTION ||--o{ QUESTION : groups
+
+    EVENT {
+        int id PK
+        string name
+    }
+
+    QUESTION {
+        int id PK
+        int event_id FK
+        string author
+        string content
+        int votes
+        boolean is_answered
+        boolean is_starred
+        boolean is_grouped
+        int parent_question_id FK
+    }
+
+    STAR {
+        int id PK
+        int question_id FK
+        datetime starred_at
+    }
+
+    ANSWER {
+        int id PK
+        int question_id FK
+        string answer_text
+        datetime answered_at
+    } 
+```
+
+
+```mermaid
+---
+title: Event management
+---
+ erDiagram
+    QUESTION ||--o{ PRESENTERNOTE : has
+    EVENT ||--|| STAGEDQUESTION : has
+    STAGEDQUESTION ||--|| QUESTION : stages
+
+    QUESTION {
+        int id PK
+        int event_id FK
+        string content
+    }
+
+    PRESENTERNOTE {
+        int id PK
+        int question_id FK
+        string note_text
+        string visible_to
+    }
+
+    STAGEDQUESTION {
+        int id PK
+        int event_id FK
+        int question_id FK
+        datetime staged_at
+    } 
+```
 ### Presenter ERD Diagram
 ```mermaid
 erDiagram
