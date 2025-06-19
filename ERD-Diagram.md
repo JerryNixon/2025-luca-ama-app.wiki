@@ -70,7 +70,7 @@ title: Question Submission & Interaction
         int id PK
         int user_id FK
         int question_id FK
-        datetime voted_at
+        Int nb-of-votes
     } 
 ```
 
@@ -140,7 +140,7 @@ erDiagram
         int id PK
         int question_id FK
         int user_id FK
-        datetime created_at
+        int nb_of_votes
     }
 
     USER ||--o{ QUESTION : "submits"
